@@ -7,8 +7,48 @@
 @import '@fontsource/medievalsharp';
 
 @plugin "daisyui"{
-  themes: garden --default, abyss --prefersdark;
+  themes: light-mode --default, abyss --prefersdark;
 };
+
+
+
+
+@plugin "daisyui/theme" {
+  name: "light-mode";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(65.5% 0.070 13.428);
+  --color-base-200: oklch(41% 0.159 10.272);
+  --color-base-300: oklch(27% 0.105 12.094);
+  --color-base-content: oklch(88% 0.062 18.334);
+  --color-primary: oklch(57% 0.245 27.325);
+  --color-primary-content: oklch(13% 0.028 261.692);
+  --color-secondary: oklch(78% 0.115 274.713);
+  --color-secondary-content: oklch(13% 0.028 261.692);
+  --color-accent: oklch(78% 0.115 274.713);
+  --color-accent-content: oklch(20% 0.042 265.755);
+  --color-neutral: oklch(27% 0.105 12.094);
+  --color-neutral-content: oklch(88% 0.062 18.334);
+  --color-info: oklch(87% 0.065 274.039);
+  --color-info-content: oklch(28% 0.091 267.935);
+  --color-success: oklch(57% 0.245 27.325);
+  --color-success-content: oklch(26% 0.051 172.552);
+  --color-warning: oklch(80% 0.105 251.813);
+  --color-warning-content: oklch(28% 0.066 53.813);
+  --color-error: oklch(25% 0.092 26.042);
+  --color-error-content: oklch(88% 0.062 18.334);
+  --radius-selector: 0.5rem;
+  --radius-field: 1rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 1;
+}
+
+
 
 @theme {
   --font-sans: "Medieval Sharp";
