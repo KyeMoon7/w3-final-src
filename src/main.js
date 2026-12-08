@@ -1,7 +1,7 @@
 import './style.css'
-import { setupCounter } from './counter.js'
-import '@fontsource/berkshire-swash'
-import "./gsap.js"
+import { gsapAnimations } from './gsap.js'
+
+gsapAnimations()
 
 
 const musique = document.querySelector("#musique")
@@ -33,4 +33,3 @@ video.addEventListener("pause", function () {
     musique.volume = 0.4;
   } 
 })
-setupCounter(document.querySelector('#counter'))

@@ -6,24 +6,10 @@
 
 @import '@fontsource/medievalsharp';
 
-@custom-variant dark (&:where([data-theme=dark-mode], [data-theme=dark-mode] *));
 
 @plugin "daisyui"{
   themes: light-mode --default, dark-mode --prefersdark;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @plugin "daisyui/theme" {
@@ -60,20 +46,6 @@
   --depth: 1;
   --noise: 1;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @plugin "daisyui/theme" {
   name: "dark-mode";
@@ -117,6 +89,7 @@
   --font-sans: "Medieval Sharp";
    
 }
+
 /*:root {
   --text: #6b6375;
   --text-h: #08060d;

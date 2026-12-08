@@ -9,8 +9,16 @@
 </head>
 
 <body>
+
+  <img id="overlayLeft" class="left-0 max-w-50% max-h-screen absolute object-cover z-4" src="src/assets/images/left.webp"
+    alt="Page Overlay">
+  <img id="overlayRight" class="right-0 max-w-50% max-h-screen absolute object-cover z-4"
+    src="src/assets/images/right.webp" alt="Page Overlay">
+  <img id="black" src="src/assets/images/black.webp" alt="" class=" w-screen max-h-screen absolute object-cover z-3">
+  <img src="src/assets/images/background.webp" class="h-screen absolute object-cover z-2" id="background" alt="">
   <div class="grid grid-rows-[auto_1fr_auto] min-h-screen">
-    <header class="sticky top-0 z-30">
+
+    <header class="sticky top-0 z-1">
       <div class="navbar bg-base-200 shadow-sm">
         <div class="navbar-start">
           <div class="dropdown lg:hidden">
@@ -102,17 +110,17 @@
       </main>
     </div>
 
-    <footer class="footer sm:footer-horizontal p-10 bg-base-200">
+    <footer class="footer sm:footer-horizontal p-10 bg-base-200 bottom-0 m-0">
       <aside>
         <img src="src/assets/images/logo.webp" alt="logo" width="50" height="60" />
         <p>
-          Projet étudiant réalisé par MoonLightK7 (Kye Boustany). <br />
+          Projet étudiant réalisé par Kye (MoonLightK7). <br />
           Techniques d'intégration multimédia, Collège Montmorency.<br />
           Non affilié aux titulaires des droits.<br />
         </p>
       </aside>
       <nav>
-        <h6 class="footer-title">Social</h6>
+        <h6 class="footer-title">Médias</h6>
         <div class="grid grid-flow-col gap-4">
           <a>
             <svg aria-label="Twitter" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -142,7 +150,6 @@
       </nav>
     </footer>
   </div>
-  <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 
