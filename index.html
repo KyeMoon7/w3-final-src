@@ -7,11 +7,8 @@
     <title>Accueil</title>
   </head>
 
-  <body> 
-
-
+  <body>
     <div id="Page" class="grid grid-rows-[auto_1fr_auto] min-h-screen">
-      
       <img
         id="overlayLeft"
         class="left-0 w-1/2 h-screen object-cover z-13 fixed"
@@ -81,7 +78,8 @@
           <div class="navbar-end flex gap-4">
             <div class="buttons flex justify-center gap-4">
               <button id="btn-lecture" class="btn">
-                <span class="icon-headphone-off"></span>
+                <span id="pause" class="icon-headphone-off"></span>
+
               </button>
               <audio
                 id="musique"
@@ -140,15 +138,18 @@
               <div id="scroll" class="hero-content flex-col p-0">
                 <video
                   id="film"
-                  class="max-w-screen rounded-lg shadow-2xl m-0"
+                  class=" w-full max-w-4xl aspect-video object-cover rounded-lg shadow-2xl m-0"
                   src="src/assets/video/ambiance.mp4"
                   controls
                   poster="src/assets/images/menu.webp"
                 ></video>
 
                 <div class="flex flex-row items-center justify-between w-full">
-                  <div class="text"><p class="font-bold text-2xl">10 Décembre 2026 </p> <p class="text-xl">Sur le Web </p></div>
-                  
+                  <div class="text">
+                    <p class="font-bold text-2xl">10 Décembre 2026</p>
+                    <p class="text-xl">Sur le Web</p>
+                  </div>
+
                   <a
                     href="https://moonlightk7.itch.io/sans-issues"
                     class="btn btn-primary hover:bg-accent hover:text-black dark:hover:bg-success w-xs"
@@ -180,7 +181,10 @@
               class="min-h-screen object-cover left-0"
               alt=""
             />
-            <div id="img" class="w-full justify-center h-full flex flex-col z-2 p-20">
+            <div
+              id="img"
+              class="w-full justify-center h-full flex flex-col z-2 p-20"
+            >
               <img
                 id="imgOne"
                 src="src/assets/images/displaySnow.webp"

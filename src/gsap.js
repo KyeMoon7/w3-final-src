@@ -4,8 +4,17 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Observer } from "gsap/Observer";
+import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 
-gsap.registerPlugin(Draggable, SplitText, ScrollToPlugin, ScrollTrigger);
+gsap.registerPlugin(
+  Draggable,
+  SplitText,
+  ScrollToPlugin,
+  ScrollTrigger,
+  MorphSVGPlugin,
+  MotionPathPlugin,
+);
 
 export function gsapAnimations() {
   gsap.set(["#bg-2", "#imgOne", "#imgTwo"], {
@@ -22,46 +31,49 @@ export function gsapAnimations() {
       lockScroll.kill();
     },
   });
-  intro
-    .to("#overlayLeft", {
-      x: -1000,
-      duration: 5,
-      ease: "power1.inOut",
-    })
 
-    .to(
-      "#overlayRight",
-      {
-        x: 1000,
+  if (document.querySelector("#hero-wrapper")) {
+    intro
+      .to("#overlayLeft", {
+        x: -1000,
         duration: 5,
         ease: "power1.inOut",
-      },
-      "<",
-    )
+      })
 
-    .to(
-      "#background",
-      {
-        scale: 1.02,
-        duration: 2,
-        ease: "power1.inOut",
-      },
-      "<",
-    )
+      .to(
+        "#overlayRight",
+        {
+          x: 1000,
+          duration: 5,
+          ease: "power1.inOut",
+        },
+        "<",
+      )
 
-    .to(["#overlayRight", "#overlayLeft"], {
-      display: "none",
-    })
+      .to(
+        "#background",
+        {
+          scale: 1.02,
+          duration: 2,
+          ease: "power1.inOut",
+        },
+        "<",
+      )
 
-    .to(
-      "#background",
-      {
-        autoAlpha: 0,
-        duration: 1,
-        ease: "power1.inOut",
-      },
-      ">",
-    );
+      .to(["#overlayRight", "#overlayLeft"], {
+        display: "none",
+      })
+
+      .to(
+        "#background",
+        {
+          autoAlpha: 0,
+          duration: 1,
+          ease: "power1.inOut",
+        },
+        ">",
+      );
+  }
 
   gsap.to("#scroll", {
     autoAlpha: 0,
@@ -72,7 +84,7 @@ export function gsapAnimations() {
       start: "center center",
       pin: true,
       scrub: true,
-      pinSpacing:false,
+      pinSpacing: false,
     },
   });
 
@@ -107,4 +119,83 @@ export function gsapAnimations() {
       },
       "<",
     );
+
+  if (document.querySelector("#scroll-bullet")) {
+    gsap.set("#bullet", {
+      autoAlpha: 0,
+      transformOrigin: "50% 50%",
+      motionPath: {
+        path: "#pathToFollow", // un <path> SVG
+        align: "#pathToFollow",
+        end: 0,
+        alignOrigin: [0, 1],
+      },
+    });
+
+    gsap.set("#imgLogo", {
+      autoAlpha: 0,
+    });
+  }
+
+  const bulletTimeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#scroll-bullet",
+      start: "top 8%",
+      pin: true,
+      scrub: true,
+    },
+  });
+
+  bulletTimeline
+    .to("#imgLogo", {
+      autoAlpha: 0.65,
+      ease: "none",
+      duration: 1,
+    })
+
+    .to("#bullet", {
+      autoAlpha: 1,
+      duration: 0.5,
+    })
+    .to(
+      "#bullet",
+      {
+        autoAlpha: 1,
+        duration: 3,
+        ease: "none",
+        motionPath: {
+          start: 0,
+          end: 1,
+          path: "#pathToFollow",
+          align: "#pathToFollow",
+          alignOrigin: [0.5, 0, 5],
+        },
+      },
+      ">",
+    )
+
+    .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5");
+
+  if (document.querySelector("#controls")) {
+    gsap.fromTo(
+      ".key",
+      {
+        scale: 0,
+        autoAlpha: 0,
+        transformOrigine: "center center",
+      },
+      {
+        scale: 1,
+        autoAlpha: 1,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+          trigger: "#controls",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      },
+    );
+  }
 }
