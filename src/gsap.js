@@ -35,7 +35,7 @@ export function gsapAnimations() {
   if (document.querySelector("#hero-wrapper")) {
     intro
       .to("#overlayLeft", {
-        x: -1000,
+        xPercent: -200,
         duration: 5,
         ease: "power1.inOut",
       })
@@ -43,7 +43,7 @@ export function gsapAnimations() {
       .to(
         "#overlayRight",
         {
-          x: 1000,
+          xPercent: 200,
           duration: 5,
           ease: "power1.inOut",
         },
@@ -198,4 +198,18 @@ export function gsapAnimations() {
       },
     );
   }
+
+  const additional = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#controls-container",
+      start: "center top",
+      markers: true,
+      scrub: true,
+      pin: true,
+    },
+  });
+  additional.to("#addition", {
+    scale: 1.05,
+    duration: 0.5,
+  });
 }

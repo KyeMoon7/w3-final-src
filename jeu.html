@@ -112,9 +112,12 @@
         </div>
       </header>
 
-      <div class="grid bg-base-100">
+      <div class="grid bg-base-100 overflow-hidden">
         <main>
-          <div id="scroll-bullet" class="hero min-h-screen overflow-hidden relative">
+          <div
+            id="scroll-bullet"
+            class="hero min-h-screen overflow-hidden relative"
+          >
             <svg
               class="z-30 w-full pointer-events-none"
               viewBox="0 0 3087 5"
@@ -154,7 +157,7 @@
                   <h1 id="title" class="mb-5 text-5xl font-bold">
                     Dans quel état est réellement votre âme?
                   </h1>
-                  <p id="texts" class="mb-5">
+                  <p id="texts" class="mb-5 text-xl">
                     Sans issues est un jeu qui remet en question son sens
                     morale. Selon les choix pris, une fin différente ce produit.
                     Le joueur doit faire des choix assez difficile pour essayer
@@ -167,24 +170,26 @@
           </div>
 
           <div class="hero min-h-screen">
-            <div class="hero-content flex-col-reverse lg:flex-row-reverse text-center lg:text-start">
-              <div id="controls" class="grid grid-cols-6 gap-4">
+            <div id="controls-container"
+              class="hero-content flex-col-reverse lg:flex-row-reverse text-center lg:text-start"
+            >
+              <div id="controls" class="grid grid-cols-5 max-w-full">
                 <img
                   alt=""
                   src="src/assets/images/w.webp"
-                  class="key max-w-30 lg:max-w-50 col-span-4 col-start-3"
+                  class="key max-w-30 lg:max-h-50 col-span-4 col-start-3"
                 /><img
                   alt=""
                   src="src/assets/images/a.webp"
-                  class="key max-w-30 lg:max-w-50 col-start-1 col-end-3"
+                  class="key max-w-30 lg:max-h-50 col-start-1 col-end-3"
                 /><img
                   alt=""
                   src="src/assets/images/s.webp"
-                  class="key max-w-30 lg:max-w-50"
+                  class="key max-w-30 lg:max-h-50"
                 /><img
                   alt=""
                   src="src/assets/images/d.webp"
-                  class="key max-w-30 col-span-2 col-end-7 lg:max-w-50"
+                  class="key max-w-30 col-span-2 col-end-7 lg:max-h-50"
                 />
               </div>
               <div class="text-2xl">
@@ -196,6 +201,22 @@
                   efficace.
                 </p>
               </div>
+            </div>
+          </div>
+          <div id="addition"
+            class="hero-content flex-col-reverse lg:flex-row-reverse text-center lg:text-start"
+          >
+            <div  class="text-2xl">
+              <h1 id="title" class="mb-5 text-5xl font-bold">
+                Les touches additionnels sont les suivantes:
+              </h1>
+              <p class="py-6">
+                <kbd class="kbd">shift</kbd> pour courrir <br />
+                <kbd class="kbd">N</kbd> pour le prochain niveau <br />
+                <kbd class="kbd">E</kbd> pour prendre un objet <br />
+                <kbd class="kbd">R</kbd> pour relacher un objet <br />
+                <kbd class="kbd">I</kbd> pour ouvrir l'inventaire
+              </p>
             </div>
           </div>
         </main>
