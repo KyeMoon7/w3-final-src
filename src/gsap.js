@@ -176,40 +176,42 @@ export function gsapAnimations() {
 
     .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5");
 
-  if (document.querySelector("#controls")) {
-    gsap.fromTo(
-      ".key",
-      {
-        scale: 0,
-        autoAlpha: 0,
-        transformOrigine: "center center",
-      },
-      {
-        scale: 1,
-        autoAlpha: 1,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: "back.out(1.7)",
-        scrollTrigger: {
-          trigger: "#controls",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      },
-    );
-  }
+  gsap.set(["#addition", "#controls", "#controls-container"], {
+    autoAlpha: 0,
+  });
+  const additional = gsap.timeline();
 
-  const additional = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#controls-container",
-      start: "center top",
-      markers: true,
-      scrub: true,
-      pin: true,
-    },
-  });
-  additional.to("#addition", {
-    scale: 1.05,
-    duration: 0.5,
-  });
+  if (document.querySelector("#controls")) {
+    additional
+      .fromTo(
+        ".key",
+        {
+          scale: 0,
+          autoAlpha: 0,
+          transformOrigine: "center center",
+        },
+        {
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: "#controls",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      )
+      .to("#addition", {
+        duration: 0.5,
+        scrollTrigger: {
+          trigger: "#controls-container",
+          start: "top top",
+          markers: true,
+          scrub: true,
+          pin: true,
+        },
+      });
+  }
 }
