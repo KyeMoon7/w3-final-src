@@ -183,6 +183,7 @@ export function gsapAnimations() {
 
   if (document.querySelector("#controls")) {
     additional
+    
       .fromTo(
         ".key",
         {
