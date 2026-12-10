@@ -15,12 +15,15 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@barba/core": "^2.10.3",
+    "@emailjs/browser": "^5.0.3",
     "@fontsource/berkshire-swash": "^5.3.0",
     "@fontsource/medievalsharp": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "gsap": "^3.15.1",
     "lucide-static": "^1.85.0",
+    "photoswipe": "^5.4.4",
     "tailwindcss": "^4.3.5"
   }
 }

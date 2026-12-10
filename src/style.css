@@ -11,7 +11,7 @@
   themes: light-mode --default, dark-mode --prefersdark;
 };
 
-
+@custom-variant  dark (&:where([data-theme="dark-mode"], [data-theme="dark-mode"]*));
 
 @plugin "daisyui/theme" {
   name: "light-mode";

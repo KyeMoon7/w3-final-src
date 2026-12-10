@@ -1,11 +1,17 @@
 import "./style.css";
 import { gsapAnimations } from "./gsap.js";
+import "./galerie.js"
+import "./contact.js"
+import "photoswipe/style.css";
 
 gsapAnimations();
+
 
 const musique = document.querySelector("#musique");
 const btnLecture = document.querySelector("#btn-lecture");
 const video = document.querySelector("#film");
+const btnglitch = document.querySelector("#btn-glitch");
+const glitch = document.querySelector("#glitch")
 
 btnLecture.addEventListener("click", function lecture() {
   if (!musique.paused) {
@@ -31,3 +37,9 @@ video.addEventListener("pause", function () {
     musique.volume = 0.4;
   }
 });
+
+btnglitch.addEventListener("click", function glitchSound() {
+    glitch.play();
+    glitch.currentTime = 0;
+})
+
