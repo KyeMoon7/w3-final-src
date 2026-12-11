@@ -31,6 +31,7 @@ export function gsapAnimations() {
       "#blood-brown-contact",
       "#blood-red-contact",
       "#blood-light-contact",
+      "#widget",
     ],
     {
       autoAlpha: 0,
@@ -53,7 +54,7 @@ export function gsapAnimations() {
     },
   });
 
-  if (document.querySelector("#hero-wrapper")) {
+  /*if (document.querySelector("#hero-wrapper")) {
     intro
       .to("#overlayLeft", {
         xPercent: -200,
@@ -94,16 +95,31 @@ export function gsapAnimations() {
         },
         ">",
       );
-  }
+  }*/
+  const video = document.getElementById("film");
 
+
+  gsap.to(video, {
+    scrollTrigger: {
+      trigger: video,
+      start: "top center",
+      end: "bottom top",
+      scrub: true,
+      onUpdate: (self) => {
+        const duration = 12;
+        video.currentTime = self.progress * duration;
+      },
+    },
+  });
   const bloodTimeline = gsap.timeline({
-    delay: 2,
+   
     scrollTrigger: {
       trigger: "#hero-wrapper",
-      start: "top 84px",
+      start: "top top",
       pin: true,
       scrub: true,
       pinSpacing: false,
+      markers: true,
     },
   });
 
@@ -131,8 +147,13 @@ export function gsapAnimations() {
       ease: "none",
       duration: 1,
     })
-    .to(["#scroll", "#blood-light", "#blood-red", "#blood-brown"], {
+    .to([ "#scroll", "#blood-light", "#blood-red", "#blood-brown"], {
       delay: 2,
+      autoAlpha: 0,
+      ease: "none",
+      duration: 1,
+    })
+    .to(["#overlayVid", "#film"], {
       autoAlpha: 0,
       ease: "none",
       duration: 1,
@@ -142,7 +163,7 @@ export function gsapAnimations() {
     scrollTrigger: {
       trigger: "#imgScroll",
       start: "top top",
-      end: "+=200%",
+
       pin: true,
       scrub: true,
     },
@@ -152,7 +173,7 @@ export function gsapAnimations() {
       autoAlpha: 1,
       ease: "linear",
       duration: 1,
-    })
+    },">")
     .to("#imgOne", {
       autoAlpha: 1,
       duration: 1,
@@ -490,15 +511,15 @@ export function gsapAnimations() {
         },
         "+=0.5",
       );
-  };
+  }
 
-const txt = SplitText.create("#cta", { type: "chars" })
+  const txt = SplitText.create("#cta", { type: "chars" });
 
   gsap.from(txt.chars, {
     y: -100,
     opacity: 0,
     duration: 0.8,
     ease: "back.out(2)",
-    stagger: 0.05     // 👈 une lettre après l'autre
-  })
+    stagger: 0.05, // 👈 une lettre après l'autre
+  });
 }

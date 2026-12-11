@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-@import '@fontsource/berkshire-swash';
+@import "@fontsource/berkshire-swash";
 
 @import "lucide-static/font/lucide.css";
 
-@import '@fontsource/medievalsharp';
+@import "@fontsource/medievalsharp";
 
+@plugin "daisyui" {
+  themes:
+    light-mode --default,
+    dark-mode --prefersdark;
 
-@plugin "daisyui"{
-  themes: light-mode --default, dark-mode --prefersdark;
-};
-
-@custom-variant  dark (&:where([data-theme="dark-mode"], [data-theme="dark-mode"]*));
+}
 
 @plugin "daisyui/theme" {
   name: "light-mode";
   default: true;
   prefersdark: false;
   color-scheme: "light";
+  --color-btnhover: oklch(27% 0.105 232.2);
   --color-base-100: oklch(92.2% 0.045 273.8);
   --color-base-200: oklch(78% 0.071 252.2);
   --color-base-300: oklch(27% 0.105 232.2);
@@ -46,14 +47,16 @@
   --border: 1px;
   --depth: 1;
   --noise: 1;
+  --color-cool: oklch(27% 0.105 232.2);
 }
-
 
 @plugin "daisyui/theme" {
   name: "dark-mode";
   default: false;
   prefersdark: false;
-  color-scheme: "light";
+  color-scheme: "dark";
+  --color-btnhover: oklch(27% 0.105 12.094);
+  --color-cool: oklch(27% 0.105 12.094);
   --color-base-100: oklch(31.2% 0.088 25.723);
   --color-base-200: oklch(19.3% 0.077 26.042);
   --color-base-300: oklch(10.5% 0 0);
@@ -84,11 +87,8 @@
   --noise: 1;
 }
 
-
-
-
 @theme {
-  --font-sans: "Medieval Sharp";
-   
+  --font-sans: "MedievalSharp";
+  --color-cool: oklch(27% 0.105 232.2);
+  --color-btnhover: oklch(27% 0.105 232.2);
 }
-
