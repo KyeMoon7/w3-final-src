@@ -9,29 +9,56 @@
 
   <body>
     <div id="Page" class="grid grid-rows-[auto_1fr_auto]">
-      <!--<img
+      
+          <!-- <img
         loading="lazy"
         id="overlayLeft"
-        class="left-0 h-screen z-13 fixed w-[66vw]"
+        class="left-0 h-screen z-13 fixed w-[55vw]"
         src="src/assets/images/left.webp"
         alt="Page Overlay"
       />
       <img
         loading="lazy"
         id="overlayRight"
-        class="right-0 h-screen z-13 fixed w-[66vw]"
+        class="right-0 h-screen z-13 fixed w-[55vw]"
         src="src/assets/images/right.webp"
         alt="Page Overlay"
       />
       <img
         loading="lazy"
         src="src/assets/images/background-display.webp"
-        class="h-screen w-screen object-cover z-11 fixed "
+        class="h-screen w-screen object-cover z-11 fixed"
         id="background"
         alt=""
-      />-->
-      <header class="fixed w-full top-0 z-10  ">
-        <div class="navbar bg-base-200 shadow-sm">
+      />
+          <svg id="logoPath"
+        class="overflow-visible inset-0 object-cover z-11 fixed m-auto w-[50vw] h-[50vh]"
+
+        viewBox="0 0 531 815"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <filter id="neon-glow" width="200%" height="200%" x="-50%" y="-50%">
+          <feGaussianBlur stdDeviation="3" result="blur1" />
+          <feGaussianBlur stdDeviation="12" result="blur2" />
+          <feMerge>
+            <feMergeNode in="blur2" />
+            <feMergeNode in="blur1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <path
+          id="logoToDraw"
+          filter="url(#neon-glow)"
+          d="M32.0671 14.9867C4.96707 34.8667 -4.11295 67.4567 7.35705 98.8867C13.997 117.077 27.857 128.157 43.077 137.797C51.137 142.897 58.347 147.727 61.337 157.267C65.0774 169.172 104.881 169.218 115.747 170.847C119.507 171.407 122.367 170.177 124.567 167.207C127.637 163.067 128.687 158.357 128.807 153.277C128.907 148.707 129.627 139.277 129.627 139.277C140.067 145.547 145.357 162.267 140.597 172.237C139.447 174.657 138.567 177.207 137.657 179.737C132.657 193.697 138.137 207.157 139.567 220.827C140.297 227.837 144.287 234.847 141.367 241.837C134.594 258.022 126.763 282.539 135.157 299.327C137.267 303.547 141.087 310.387 143.657 309.627C151.367 307.367 149.777 313.367 150.237 315.957C154.072 337.537 160.076 364.277 149.537 384.727C145.087 393.357 142.837 403.337 140.887 412.977C135.067 441.717 130.627 470.757 122.757 499.037C114.23 529.663 100.185 559.346 98.6871 591.447C98.6471 592.347 98.7571 594.127 98.7571 594.127C101.057 600.197 99.707 608.317 108.917 610.447C113.267 611.457 112.457 614.877 110.357 617.907C100.477 632.167 92.8171 647.737 84.6871 662.977C67.4871 695.247 50.6871 727.767 45.2471 764.607C43.6771 775.257 49.0271 792.957 60.6271 799.747C75.2271 808.267 90.907 808.837 108.277 808.327C116.437 808.717 124.357 807.027 132.327 805.607C152.187 802.077 172.117 798.967 191.947 795.327C208.457 792.297 224.827 788.447 241.347 785.487C269.627 780.437 298.167 777.337 326.777 774.947C337.287 774.067 347.997 773.137 358.377 775.437C370.857 778.197 383.367 781.367 396.007 782.247C417.977 783.787 439.937 784.997 461.287 790.777C473.157 793.997 485.347 796.797 496.457 801.847C505.877 806.127 515.917 806.317 525.897 810.617C525.507 805.597 528.887 803.017 527.407 797.757C524.817 788.567 518.087 782.627 513.647 774.997C512.327 772.727 510.127 771.057 507.377 770.137C499.147 767.377 493.257 760.007 493.087 753.107C492.807 741.737 486.177 733.737 480.577 726.557C476.177 720.917 469.977 714.817 462.937 710.727C444.52 700.016 432.526 688.074 417.047 674.417C407.257 665.537 395.497 665.377 385.467 674.097C380.252 678.633 378.078 690.636 370.507 690.757C354.987 690.977 339.387 691.907 323.957 690.717C282.277 687.517 240.677 683.357 199.037 679.647C186.619 678.55 206 662.544 209.237 658.997C236.507 629.067 265.017 600.627 298.357 577.127C321.077 561.127 327.827 536.717 326.957 510.137C326.537 497.187 323.437 484.467 321.147 471.677C316.777 447.327 309.147 423.997 301.197 400.717C295.697 384.627 288.747 369.057 284.817 352.387C282.757 343.667 281.027 334.907 279.267 326.137C276.897 314.297 274.357 302.497 272.127 290.637C269.737 277.897 267.627 265.097 265.387 252.327C262.787 237.517 258.327 223.157 254.227 208.747C250.437 195.417 245.717 182.357 237.567 170.807C223.237 150.507 206.147 132.907 187.817 116.137C169.057 98.9767 149.667 82.0867 140.677 56.6367C132.727 34.1467 116.607 18.3367 94.597 9.11671C72.887 0.0267124 54.0991 -0.783881 34.4991 13.5861"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke="oklch(42.3% 0.245 27.325)"
+        />
+      </svg> -->
+
+      <header class="fixed w-full top-0 z-10">
+        <div class="navbar text-neutral-content">
           <div class="navbar-start">
             <div class="dropdown lg:hidden">
               <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
@@ -53,7 +80,7 @@
               </div>
               <ul
                 tabindex="-1"
-                class="menu menu-sm dropdown-content bg-base-200 rounded-box z-0 mt-3 w-52 p-2 shadow"
+                class="menu menu-sm dropdown-content  rounded-box z-0 mt-3 w-52 p-2 shadow"
               >
                 <li><a class="menu-active" href="index.html">Accueil</a></li>
                 <li><a href="jeu.html">Jeu</a></li>
@@ -61,7 +88,7 @@
               </ul>
             </div>
             <ul
-              class="menu hidden lg:flex menu-horizontal bg-base-200 rounded-box"
+              class="menu hidden lg:flex menu-horizontal  rounded-box"
             >
               <li><a href="index.html" class="menu-active">Accueil</a></li>
               <li><a href="jeu.html">Jeu</a></li>
@@ -82,11 +109,11 @@
           <div class="navbar-end flex gap-4">
             <div class="buttons flex justify-center gap-4">
               <button id="btn-lecture" class="btn">
-                <span id="pause" class="icon-headphone-off"></span>
+                <span id="pause" class="icon-headphones"></span>
               </button>
               <audio
                 id="musique"
-                src="src/assets/audios/ambiance_niv_1.mp3"
+                src="src/assets/audios/ambiance.mp3"
                 loop
                 autoplay
               ></audio>
@@ -112,7 +139,7 @@
               <input
                 type="checkbox"
                 value="dark-mode"
-                class="toggle theme-controller"
+                class="toggle theme-controller text-neutral-content"
               />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -143,40 +170,22 @@
             <video
               id="film"
               muted
-
-             loop
+              loop
               class="absolute inset-0 size-full object-cover m-0"
-              poster="src/assets/images/menu.webp"
             >
-              <source src="src/assets/video/ambiance_bg.mp4" type="video/mp4" />
+              <source src="src/assets/video/ambiance_bg.webm" type="video/webm" />
             </video>
 
-            <div id="overlayVid" class="absolute inset-0 bg-black/50"></div>
-            <img
-              loading="lazy"
-              id="blood-red"
-              src="src/assets/images/blood-red.webp"
-              alt=""
-              class="absolute inset-0 w-full h-screen object-contain "
-            />
-            <img
-              loading="lazy"
-              id="blood-brown"
-              src="src/assets/images/blood-brown.webp"
-              alt=""
-              class="absolute inset-0 w-full h-screen object-cover "
-            />
-            <img
-              loading="lazy"
-              id="blood-light"
-              src="src/assets/images/blood-light.webp"
-              alt=""
-              class="absolute inset-0 w-full h-screen object-cover"
-            />
+            <div id="overlayVid" class="absolute inset-0 bg-neutral/15"></div>
+            
+            <span
+              id="arrowDown"
+              class="text-neutral-content scale-500 fixed icon-chevron-down self-end m-20 "
+            ></span>
             <div class="relative text-center">
               <div id="scroll" class="hero-content text-center flex-col p-0">
                 <iframe
-                  class="rounded-lg shadow-2xl"
+                class="rounded-xl"
                   frameborder="0"
                   src="https://itch.io/embed/5399096"
                   width="552"
@@ -195,25 +204,25 @@
                     <p class="text-xl">Sur le Web - itch.io</p>
                   </div>
 
-                  <div class="justify-center items-center flex-col flex gap-4">
-                    <a href="jeu.html" class="btn btn-neutral w-xs"
+                  <div class="justify-center items-center flex-col flex gap-4 z-50">
+                    <a href="jeu.html" class="btn btn-neutral w-xs "
                       >Informations du jeu</a
                     >
                   </div>
                 </div>
               </div>
-              
             </div>
-            
           </section>
-          <div id="imgScroll" class="hero flex-row">
+          <div id="imgScroll" class="hero flex-row overflow-hidden">
+                        
             <img
               loading="lazy"
               id="bg-2"
               src="src/assets/images/background-display.webp"
-              class="min-h-screen w-screen object-cover overflow-hidden"
+              class="min-h-screen w-screen object-cover "
               alt=""
             />
+ 
             <div
               id="img"
               class="w-full justify-center h-full flex flex-col z-2 p-20"
@@ -230,11 +239,12 @@
                 class="object-cover w-2xl self-end rounded-2xl z-2"
               />
             </div>
+            
           </div>
         </main>
       </div>
 
-      <footer class="footer sm:footer-horizontal p-10 bg-base-200 bottom-0 m-0">
+      <footer id="footerAccueil" class="footer sm:footer-horizontal bottom-0 p-10  fixed left-0 w-full z-20 text-neutral-content">
         <aside>
           <img
             loading="lazy"
@@ -258,10 +268,10 @@
                 height="36"
                 width="36"
                 viewBox="0 0 245.371 220.736"
+                class="fill-current"
               >
                 <path
                   d="M31.99 1.365C21.287 7.72.2 31.945 0 38.298v10.516C0 62.144 12.46 73.86 23.773 73.86c13.584 0 24.902-11.258 24.903-24.62 0 13.362 10.93 24.62 24.515 24.62 13.586 0 24.165-11.258 24.165-24.62 0 13.362 11.622 24.62 25.207 24.62h.246c13.586 0 25.208-11.258 25.208-24.62 0 13.362 10.58 24.62 24.164 24.62 13.585 0 24.515-11.258 24.515-24.62 0 13.362 11.32 24.62 24.903 24.62 11.313 0 23.773-11.714 23.773-25.046V38.298c-.2-6.354-21.287-30.58-31.988-36.933C180.118.197 157.056-.005 122.685 0c-34.37.003-81.228.54-90.697 1.365zm65.194 66.217a28.025 28.025 0 0 1-4.78 6.155c-5.128 5.014-12.157 8.122-19.906 8.122a28.482 28.482 0 0 1-19.948-8.126c-1.858-1.82-3.27-3.766-4.563-6.032l-.006.004c-1.292 2.27-3.092 4.215-4.954 6.037a28.5 28.5 0 0 1-19.948 8.12c-.934 0-1.906-.258-2.692-.528-1.092 11.372-1.553 22.24-1.716 30.164l-.002.045c-.02 4.024-.04 7.333-.06 11.93.21 23.86-2.363 77.334 10.52 90.473 19.964 4.655 56.7 6.775 93.555 6.788h.006c36.854-.013 73.59-2.133 93.554-6.788 12.883-13.14 10.31-66.614 10.52-90.474-.022-4.596-.04-7.905-.06-11.93l-.003-.045c-.162-7.926-.623-18.793-1.715-30.165-.786.27-1.757.528-2.692.528a28.5 28.5 0 0 1-19.948-8.12c-1.862-1.822-3.662-3.766-4.955-6.037l-.006-.004c-1.294 2.266-2.705 4.213-4.563 6.032a28.48 28.48 0 0 1-19.947 8.125c-7.748 0-14.778-3.11-19.906-8.123a28.025 28.025 0 0 1-4.78-6.155 27.99 27.99 0 0 1-4.736 6.155 28.49 28.49 0 0 1-19.95 8.124c-.27 0-.54-.012-.81-.02h-.007c-.27.008-.54.02-.813.02a28.49 28.49 0 0 1-19.95-8.123 27.992 27.992 0 0 1-4.736-6.155zm-20.486 26.49l-.002.01h.015c8.113.017 15.32 0 24.25 9.746 7.028-.737 14.372-1.105 21.722-1.094h.006c7.35-.01 14.694.357 21.723 1.094 8.93-9.747 16.137-9.73 24.25-9.746h.014l-.002-.01c3.833 0 19.166 0 29.85 30.007L210 165.244c8.504 30.624-2.723 31.373-16.727 31.4-20.768-.773-32.267-15.855-32.267-30.935-11.496 1.884-24.907 2.826-38.318 2.827h-.006c-13.412 0-26.823-.943-38.318-2.827 0 15.08-11.5 30.162-32.267 30.935-14.004-.027-25.23-.775-16.726-31.4L46.85 124.08C57.534 94.073 72.867 94.073 76.7 94.073zm45.985 23.582v.006c-.02.02-21.863 20.08-25.79 27.215l14.304-.573v12.474c0 .584 5.74.346 11.486.08h.006c5.744.266 11.485.504 11.485-.08v-12.474l14.304.573c-3.928-7.135-25.79-27.215-25.79-27.215v-.006l-.003.002z"
-                  color="#000"
                 />
               </svg>
             </a>
@@ -286,12 +296,12 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                class="fill-current"
               >
                 <path
                   fill-rule="evenodd"
                   clip-rule="evenodd"
                   d="M2 6C2 3.79086 3.79086 2 6 2H18C20.2091 2 22 3.79086 22 6V18C22 20.2091 20.2091 22 18 22H6C3.79086 22 2 20.2091 2 18V6ZM6 4C4.89543 4 4 4.89543 4 6V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H6ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9ZM7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM17.5 8C18.3284 8 19 7.32843 19 6.5C19 5.67157 18.3284 5 17.5 5C16.6716 5 16 5.67157 16 6.5C16 7.32843 16.6716 8 17.5 8Z"
-                  fill="#000000"
                 />
               </svg>
             </a>

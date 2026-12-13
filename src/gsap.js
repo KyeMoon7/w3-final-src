@@ -1,48 +1,20 @@
 import gsap from "gsap";
-
 import { SplitText } from "gsap/SplitText";
-
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Observer } from "gsap/Observer";
-
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
 gsap.registerPlugin(
   SplitText,
   Observer,
   ScrollTrigger,
-
+  DrawSVGPlugin,
   MotionPathPlugin,
 );
 
 // Accueil
 export function gsapAnimations() {
-  gsap.set(
-    [
-      "#blood-brown",
-      "#blood-red",
-      "#blood-light",
-      "#blood-brown-game",
-      "#blood-red-game",
-      "#blood-light-game",
-      "#blood-brown-gallery",
-      "#blood-red-gallery",
-      "#blood-light-gallery",
-      "#blood-brown-contact",
-      "#blood-red-contact",
-      "#blood-light-contact",
-      "#widget",
-    ],
-    {
-      autoAlpha: 0,
-      scale: 0,
-    },
-  );
-
-  gsap.set(["#bg-2", "#imgOne", "#imgTwo"], {
-    autoAlpha: 0,
-  });
-
   const lockScroll = Observer.create({
     type: "wheel,touch,scroll",
     preventDefault: true,
@@ -54,8 +26,12 @@ export function gsapAnimations() {
     },
   });
 
-  /*if (document.querySelector("#hero-wrapper")) {
-    intro
+  if (document.querySelector("#hero-wrapper")) {
+    gsap.set([/*"#bg-2",*/ "#imgOne", "#imgTwo"], {
+      autoAlpha: 0,
+    });
+
+    /* intro
       .to("#overlayLeft", {
         xPercent: -200,
         duration: 5,
@@ -76,13 +52,42 @@ export function gsapAnimations() {
         "#background",
         {
           scale: 1.02,
-          duration: 2,
+          duration: 1,
           ease: "power1.inOut",
         },
         "<",
       )
-
-      .to(["#overlayRight", "#overlayLeft"], {
+      .fromTo(
+        "#logoToDraw",
+        { drawSVG: "0%", visibility: "visible" },
+        { delay: 1.5, drawSVG: "100%", duration: 3, ease: "power2.inOut" },
+        "<",
+      )
+      .to(
+        "#logoToDraw",
+        {
+          opacity: 0.4,
+          duration: 0.15,
+          repeat: 3,
+          yoyo: true,
+          ease: "none",
+        },
+        ">",
+      )
+      .to("#logoToDraw", {
+        delay: 0.5,
+        opacity: 0.4,
+        duration: 0.15,
+        repeat: 3,
+        yoyo: true,
+        ease: "none",
+      })
+      .to(
+        "#logoToDraw",
+        { delay: 1, drawSVG: "0%", duration: 3, ease: "power2.inOut"},
+        "<",
+      )
+      .to(["#overlayRight", "#overlayLeft","#logoPath"], {
         display: "none",
       })
 
@@ -94,103 +99,167 @@ export function gsapAnimations() {
           ease: "power1.inOut",
         },
         ">",
-      );
-  }*/
+      );*/
+  }
+
   const video = document.getElementById("film");
 
-
-  gsap.to(video, {
-    scrollTrigger: {
-      trigger: video,
-      start: "top center",
-      end: "bottom top",
-      scrub: true,
-      onUpdate: (self) => {
-        const duration = 12;
-        video.currentTime = self.progress * duration;
-      },
-    },
-  });
-  const bloodTimeline = gsap.timeline({
-   
-    scrollTrigger: {
-      trigger: "#hero-wrapper",
-      start: "top top",
-      pin: true,
-      scrub: true,
-      pinSpacing: false,
-      markers: true,
-    },
-  });
-
-  bloodTimeline
-    .to("#playInfo", {
-      autoAlpha: 0,
-      ease: "none",
-      duration: 2,
-    })
-    .to("#blood-brown", {
-      scale: 1,
-      autoAlpha: 1,
-      ease: "none",
-      duration: 1,
-    })
-    .to("#blood-red", {
-      scale: 1,
-      autoAlpha: 1,
-      ease: "none",
-      duration: 1,
-    })
-    .to("#blood-light", {
-      scale: 1,
-      autoAlpha: 1,
-      ease: "none",
-      duration: 1,
-    })
-    .to([ "#scroll", "#blood-light", "#blood-red", "#blood-brown"], {
-      delay: 2,
-      autoAlpha: 0,
-      ease: "none",
-      duration: 1,
-    })
-    .to(["#overlayVid", "#film"], {
-      autoAlpha: 0,
-      ease: "none",
-      duration: 1,
+  if (video) {
+    gsap.to("#arrowDown", {
+      y: 15,
+      duration: 0.5,
+      yoyo: true,
+      ease: "power2.in",
+      repeat: -1,
     });
 
-  const sceneTimeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#imgScroll",
-      start: "top top",
+    gsap.to(video, {
+      scrollTrigger: {
+        trigger: video,
+        start: "top center",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: (self) => {
+          const duration = 12;
+          video.currentTime = self.progress * duration;
+        },
+      },
+    });
+    gsap.set("#bg-2", {
+      maskImage: "linear-gradiant(to right, black 40%, transparent 60%)",
+      webkitMaskImage: "linear-gradient(to right, black 40%, transparent 60%)",
+      maskSize: "250% 100%",
+      webkitMaskSize: "250% 100%",
+      maskPosition: "100% 0%",
+      maskRepeat: "no-repeat",
+      webkitMaskRepeat: "no-repeat",
+    });
 
-      pin: true,
-      scrub: true,
-    },
-  });
-  sceneTimeline
-    .to("#bg-2 ", {
-      autoAlpha: 1,
-      ease: "linear",
-      duration: 1,
-    },">")
-    .to("#imgOne", {
-      autoAlpha: 1,
-      duration: 1,
-      yPercent: 10,
+    gsap.to(["#scroll", "#playInfo"], {
+      scale: 0.95,
+      autoAlpha: 0,
       ease: "none",
-    })
-    .to(
-      "#imgTwo",
-      {
+      duration: 1,
+      scrollTrigger: {
+        trigger: "#hero-wrapper",
+        start: "top top",
+        pin: true,
+        scrub: true,
+        pinSpacing: false,
+        end: "+=200%",
+      },
+    });
+
+    gsap.set("#footerAccueil",{ yPercent:100})
+
+    const imgtimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#imgScroll",
+        start: "top top",
+        pin: true,
+        scrub: true,
+        end: "+=3000",
+        pinSpacing: true,
+      },
+    });
+    imgtimeline
+      .to("#bg-2", {
+        maskPosition: "0% 0%",
+        webkitMaskPosition: "0% 0%",
+        duration: 3,
+        ease: "power2.out",
+      })
+      .to("#imgOne", {
+        delay: 3,
+        autoAlpha: 1,
+        duration: 1,
+        yPercent: 10,
+        ease: "none",
+      })
+      .to("#imgTwo", {
         autoAlpha: 1,
         duration: 1,
         yPercent: -10,
         ease: "none",
-      },
-      "<",
-    );
+      })
+      .to("#imgOne", {
+        delay: 3,
+        autoAlpha: 0,
+        duration: 2,
+        yPercent: 10,
+        ease: "linear",
+      })
+      .to("#imgTwo", {
+        autoAlpha: 0,
+        duration: 2,
+        yPercent: -10,
+        ease: "linear",
+      })
 
+      .to("#footerAccueil", {
+        yPercent: 0,
+        duration:1.5,
+        ease: "power2.out",
+
+      });
+    /* .to(
+        ["#overlayVid", "#film", "#arrowDown"],
+        {
+          autoAlpha: 0,
+          ease: "none",
+          duration: 1,
+        },
+        ">",
+      );*/
+
+    /*  const sceneTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#imgScroll",
+        start: "top top",
+        pin: true,
+        scrub: true,
+        toggleActions: "play none none reverse"
+      },
+    });
+    sceneTimeline*/
+    /* gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: "#imgScroll",
+          start: "top top",
+          scrub: true,
+          pinSpacing: false,
+          markers: true,
+        },
+      })
+
+      .to("#imgOne", {
+        delay: 3,
+        autoAlpha: 1,
+        duration: 1,
+        yPercent: 10,
+        ease: "none",
+      })
+      .to("#imgTwo", {
+        autoAlpha: 1,
+        duration: 1,
+        yPercent: -10,
+        ease: "none",
+      })
+      .to("#imgOne", {
+        delay: 3,
+        autoAlpha: 0,
+        duration: 2,
+        yPercent: 10,
+        ease: "linear",
+      })
+      .to("#imgTwo", {
+        autoAlpha: 0,
+        duration: 2,
+        yPercent: -10,
+        ease: "linear",
+      });*/
+  }
   // Jeu
 
   if (document.querySelector("#scroll-bullet")) {
@@ -211,10 +280,10 @@ export function gsapAnimations() {
     const bulletTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: "#scroll-bullet",
-        start: "top 8%",
+        start: "top top",
         pin: true,
         scrub: true,
-        pinSpacing: false,
+        markers: true,
       },
     });
 
@@ -247,39 +316,7 @@ export function gsapAnimations() {
       )
       .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5")
 
-      .to(
-        "#blood-brown-game",
-        {
-          scale: 1,
-          autoAlpha: 1,
-          ease: "none",
-          duration: 1,
-        },
-        "-=0.5",
-      )
-      .to("#blood-red-game", {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      })
-      .to("#blood-light-game", {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      })
-
-      .to(
-        [
-          "#imgLogo",
-          "#blood-light-game",
-          "#blood-red-game",
-          "#blood-brown-game",
-          "#description",
-        ],
-        { autoAlpha: 0, duration: 1 },
-      );
+      .to(["#imgLogo", "#description"], { autoAlpha: 0, duration: 1 });
   }
 
   if (document.querySelector("#controls")) {
@@ -287,35 +324,13 @@ export function gsapAnimations() {
       autoAlpha: 0,
     });
 
-    gsap.fromTo(
-      ".key",
-      {
-        scale: 0,
-        autoAlpha: 0,
-      },
-      {
-        scale: 1,
-        autoAlpha: 1,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: "back.out(1.7)",
-        transformOrigin: "(0 , 0)",
-        scrollTrigger: {
-          trigger: "#controls",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      },
-    );
-
-    const controlsEndTimeline = gsap.timeline({
+    /*const controlsEndTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: "#controls-container",
-        start: "top top",
+        start: "top-bottom ",
         end: "+=100%",
-        pin: true,
-        scrub: true,
-        pinSpacing: false,
+
+        markers: true,
       },
     });
 
@@ -346,126 +361,98 @@ export function gsapAnimations() {
           immediateRender: false,
         },
         "+=0.5",
-      );
+      );*/
   }
 
-  gsap.set(
-    ["#conceptLevels", "#levelOne", "#levelTT", "#levelFour", "#gallery a"],
-    {
-      autoAlpha: 0,
-    },
-  );
-  const levelsTimeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".levels",
-      start: "top top",
-      pin: true,
-      scrub: true,
-      end: "+=700%",
-    },
-  });
-
-  gsap.set("#gallery a", {
-    y: 30,
-  });
-
-  levelsTimeline
-    .to("#conceptLevels", {
-      autoAlpha: 1,
-      duration: 1,
-    })
-    .to(
-      "#conceptLevels",
+  if (document.querySelector("#conceptLevels")) {
+    gsap.set(
+      ["#conceptLevels", "#levelOne", "#levelTT", "#levelFour", "#gallery a"],
       {
         autoAlpha: 0,
-        duration: 1,
       },
-      "+=0.5",
-    )
-    .to(
-      "#levelOne",
-      {
-        autoAlpha: 1,
-        duration: 1,
-      },
-      "<",
-    )
-    .to(
-      "#levelOne",
-      {
-        autoAlpha: 0,
-        duration: 1,
-      },
-      "+=0.5",
-    )
-    .to(
-      "#levelTT",
-      {
-        autoAlpha: 1,
-        duration: 1,
-      },
-      "<",
-    )
-    .to(
-      "#levelTT",
-      {
-        autoAlpha: 0,
-        duration: 1,
-      },
-      "+=0.5",
-    )
-    .to(
-      "#levelFour",
-      {
-        autoAlpha: 1,
-        duration: 1,
-      },
-      "<",
-    )
-    .to(
-      "#levelFour",
-      {
-        autoAlpha: 0,
-        duration: 1,
-      },
-      "+=0.5",
-    )
-    .to("#gallery a", {
-      y: 0,
-      stagger: 0.4,
-      autoAlpha: 1,
-      duration: 1,
-    })
-    .to(
-      "#blood-brown-gallery",
-      {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      },
-      "+=0.5",
-    )
-    .to(
-      "#blood-red-gallery",
-      {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      },
-      "+=0.5",
-    )
-    .to(
-      "#blood-light-gallery",
-      {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      },
-      "+=0.5",
     );
+    const levelsTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".levels",
+        start: "top top",
+        pin: true,
+        scrub: true,
+        end: "+=700%",
+      },
+    });
+
+    gsap.set("#gallery a", {
+      y: 30,
+    });
+
+    levelsTimeline
+      .to("#conceptLevels", {
+        autoAlpha: 1,
+        duration: 1,
+      })
+      .to(
+        "#conceptLevels",
+        {
+          autoAlpha: 0,
+          duration: 1,
+        },
+        "+=0.5",
+      )
+      .to(
+        "#levelOne",
+        {
+          autoAlpha: 1,
+          duration: 1,
+        },
+        "<",
+      )
+      .to(
+        "#levelOne",
+        {
+          autoAlpha: 0,
+          duration: 1,
+        },
+        "+=0.5",
+      )
+      .to(
+        "#levelTT",
+        {
+          autoAlpha: 1,
+          duration: 1,
+        },
+        "<",
+      )
+      .to(
+        "#levelTT",
+        {
+          autoAlpha: 0,
+          duration: 1,
+        },
+        "+=0.5",
+      )
+      .to(
+        "#levelFour",
+        {
+          autoAlpha: 1,
+          duration: 1,
+        },
+        "<",
+      )
+      .to(
+        "#levelFour",
+        {
+          autoAlpha: 0,
+          duration: 1,
+        },
+        "+=0.5",
+      )
+      .to("#gallery a", {
+        y: 0,
+        stagger: 0.4,
+        autoAlpha: 1,
+        duration: 1,
+      });
+  }
 
   if (document.querySelector("#bloodContact")) {
     gsap.set(
@@ -484,42 +471,16 @@ export function gsapAnimations() {
       },
     });
 
-    contactTimeline
-      .to("#blood-brown-contact", {
-        scale: 1,
-        autoAlpha: 1,
-        ease: "none",
-        duration: 1,
-      })
-      .to(
-        "#blood-red-contact",
-        {
-          scale: 1,
-          autoAlpha: 1,
-          ease: "none",
-          duration: 1,
-        },
-        "+=0.5",
-      )
-      .to(
-        "#blood-light-contact",
-        {
-          scale: 1,
-          autoAlpha: 1,
-          ease: "none",
-          duration: 1,
-        },
-        "+=0.5",
-      );
+    contactTimeline;
+
+    const txt = SplitText.create("#cta", { type: "chars" });
+
+    gsap.from(txt.chars, {
+      y: -100,
+      opacity: 0,
+      duration: 0.8,
+      ease: "back.out(2)",
+      stagger: 0.05, // 👈 une lettre après l'autre
+    });
   }
-
-  const txt = SplitText.create("#cta", { type: "chars" });
-
-  gsap.from(txt.chars, {
-    y: -100,
-    opacity: 0,
-    duration: 0.8,
-    ease: "back.out(2)",
-    stagger: 0.05, // 👈 une lettre après l'autre
-  });
 }
