@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="src/assets/images/logo.png" />
@@ -9,8 +9,7 @@
 
   <body>
     <div id="Page" class="grid grid-rows-[auto_1fr_auto]">
-      
-          <!-- <img
+      <img
         loading="lazy"
         id="overlayLeft"
         class="left-0 h-screen z-13 fixed w-[55vw]"
@@ -31,9 +30,9 @@
         id="background"
         alt=""
       />
-          <svg id="logoPath"
+      <svg
+        id="logoPath"
         class="overflow-visible inset-0 object-cover z-11 fixed m-auto w-[50vw] h-[50vh]"
-
         viewBox="0 0 531 815"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +54,7 @@
           stroke-linecap="round"
           stroke="oklch(42.3% 0.245 27.325)"
         />
-      </svg> -->
+      </svg>
 
       <header class="fixed w-full top-0 z-10">
         <div class="navbar text-neutral-content">
@@ -80,16 +79,14 @@
               </div>
               <ul
                 tabindex="-1"
-                class="menu menu-sm dropdown-content  rounded-box z-0 mt-3 w-52 p-2 shadow"
+                class="menu menu-sm dropdown-content rounded-box z-0 mt-3 w-52 p-2 shadow"
               >
                 <li><a class="menu-active" href="index.html">Accueil</a></li>
                 <li><a href="jeu.html">Jeu</a></li>
                 <li><a href="contact.html">Contact</a></li>
               </ul>
             </div>
-            <ul
-              class="menu hidden lg:flex menu-horizontal  rounded-box"
-            >
+            <ul class="menu hidden lg:flex menu-horizontal rounded-box">
               <li><a href="index.html" class="menu-active">Accueil</a></li>
               <li><a href="jeu.html">Jeu</a></li>
               <li><a href="contact.html">Contact</a></li>
@@ -173,19 +170,22 @@
               loop
               class="absolute inset-0 size-full object-cover m-0"
             >
-              <source src="src/assets/video/ambiance_bg.webm" type="video/webm" />
+              <source
+                src="src/assets/video/ambiance_bg.webm"
+                type="video/webm"
+              />
             </video>
 
             <div id="overlayVid" class="absolute inset-0 bg-neutral/15"></div>
-            
+
             <span
               id="arrowDown"
-              class="text-neutral-content scale-500 fixed icon-chevron-down self-end m-20 "
+              class="text-neutral-content scale-500 fixed icon-chevron-down self-end m-20"
             ></span>
             <div class="relative text-center">
               <div id="scroll" class="hero-content text-center flex-col p-0">
                 <iframe
-                class="rounded-xl"
+                  class="rounded-xl"
                   frameborder="0"
                   src="https://itch.io/embed/5399096"
                   width="552"
@@ -204,8 +204,10 @@
                     <p class="text-xl">Sur le Web - itch.io</p>
                   </div>
 
-                  <div class="justify-center items-center flex-col flex gap-4 z-50">
-                    <a href="jeu.html" class="btn btn-neutral w-xs "
+                  <div
+                    class="justify-center items-center flex-col flex gap-4 z-50"
+                  >
+                    <a href="jeu.html" class="btn btn-neutral w-xs"
                       >Informations du jeu</a
                     >
                   </div>
@@ -214,15 +216,14 @@
             </div>
           </section>
           <div id="imgScroll" class="hero flex-row overflow-hidden">
-                        
             <img
               loading="lazy"
               id="bg-2"
               src="src/assets/images/background-display.webp"
-              class="min-h-screen w-screen object-cover "
+              class="min-h-screen w-screen object-cover"
               alt=""
             />
- 
+
             <div
               id="img"
               class="w-full justify-center h-full flex flex-col z-2 p-20"
@@ -239,12 +240,14 @@
                 class="object-cover w-2xl self-end rounded-2xl z-2"
               />
             </div>
-            
           </div>
         </main>
       </div>
 
-      <footer id="footerAccueil" class="footer sm:footer-horizontal bottom-0 p-10  fixed left-0 w-full z-20 text-neutral-content">
+      <footer
+        id="footerAccueil"
+        class="footer sm:footer-horizontal bottom-0 p-10 fixed left-0 w-full z-20 text-neutral-content"
+      >
         <aside>
           <img
             loading="lazy"

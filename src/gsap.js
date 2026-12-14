@@ -15,23 +15,22 @@ gsap.registerPlugin(
 
 // Accueil
 export function gsapAnimations() {
-  const lockScroll = Observer.create({
-    type: "wheel,touch,scroll",
-    preventDefault: true,
-  });
-
-  const intro = gsap.timeline({
-    onComplete: () => {
-      lockScroll.kill();
-    },
-  });
-
   if (document.querySelector("#hero-wrapper")) {
+    const lockScroll = Observer.create({
+      type: "wheel,touch,scroll",
+      preventDefault: true,
+    });
+
+    const intro = gsap.timeline({
+      onComplete: () => {
+        lockScroll.kill();
+      },
+    });
     gsap.set([/*"#bg-2",*/ "#imgOne", "#imgTwo"], {
       autoAlpha: 0,
     });
 
-    /* intro
+    intro
       .to("#overlayLeft", {
         xPercent: -200,
         duration: 5,
@@ -84,10 +83,10 @@ export function gsapAnimations() {
       })
       .to(
         "#logoToDraw",
-        { delay: 1, drawSVG: "0%", duration: 3, ease: "power2.inOut"},
+        { delay: 1, drawSVG: "0%", duration: 3, ease: "power2.inOut" },
         "<",
       )
-      .to(["#overlayRight", "#overlayLeft","#logoPath"], {
+      .to(["#overlayRight", "#overlayLeft", "#logoPath"], {
         display: "none",
       })
 
@@ -99,7 +98,7 @@ export function gsapAnimations() {
           ease: "power1.inOut",
         },
         ">",
-      );*/
+      );
   }
 
   const video = document.getElementById("film");
@@ -150,7 +149,7 @@ export function gsapAnimations() {
       },
     });
 
-    gsap.set("#footerAccueil",{ yPercent:100})
+    gsap.set("#footerAccueil", { yPercent: 100 });
 
     const imgtimeline = gsap.timeline({
       scrollTrigger: {
@@ -198,9 +197,8 @@ export function gsapAnimations() {
 
       .to("#footerAccueil", {
         yPercent: 0,
-        duration:1.5,
+        duration: 1.5,
         ease: "power2.out",
-
       });
     /* .to(
         ["#overlayVid", "#film", "#arrowDown"],
@@ -263,6 +261,43 @@ export function gsapAnimations() {
   // Jeu
 
   if (document.querySelector("#scroll-bullet")) {
+    gsap.set("#bloodSmall", {
+      autoAlpha: 0,
+      transformOrigin: "0% 50%",
+      scaleX: 0,
+      motionPath: {
+        path: "#pathToFollow",
+        align: "#pathToFollow",
+        alignOrigin: [0.5, 0.5],
+        start: 0.58,
+        end: 0.58,
+      },
+    });
+    gsap.set("#bloodBig", {
+      autoAlpha: 0,
+      transformOrigin: "0% 50%",
+      scaleX: 0,
+      motionPath: {
+        path: "#pathToFollow",
+        align: "#pathToFollow",
+        alignOrigin: [0.5, 0.5],
+        start: 0.6,
+        end: 0.6,
+      },
+    });
+
+    gsap.set("#splatter", {
+      autoAlpha: 0,
+
+      scale: 0,
+      motionPath: {
+        path: "#pathToFollow",
+        align: "#pathToFollow",
+        alignOrigin: [0.5, 0.5],
+        start: 0.65,
+        end: 0.65,
+      },
+    });
     gsap.set("#bullet", {
       autoAlpha: 0,
       transformOrigin: "50% 50%",
@@ -288,35 +323,67 @@ export function gsapAnimations() {
     });
 
     bulletTimeline
+    
       .to("#imgLogo", {
-        autoAlpha: 0.65,
+        autoAlpha: 1,
         ease: "none",
         duration: 1,
       })
-
+        .to("#description", {
+        autoAlpha: 0,
+        duration: 1,
+      })
       .to("#bullet", {
         autoAlpha: 1,
         duration: 0.5,
       })
+
+      .to("#bullet", {
+        autoAlpha: 1,
+        duration: 3,
+        ease: "none",
+        motionPath: {
+          start: 0,
+          end: 1,
+          path: "#pathToFollow",
+          align: "#pathToFollow",
+          alignOrigin: [0.5, 0, 5],
+        },
+      }, ">")
+
       .to(
-        "#bullet",
+        "#bloodSmall",
         {
           autoAlpha: 1,
-          duration: 3,
-          ease: "none",
-          motionPath: {
-            start: 0,
-            end: 1,
-            path: "#pathToFollow",
-            align: "#pathToFollow",
-            alignOrigin: [0.5, 0, 5],
-          },
+          scaleX: 1,
+          duration: 1,
+          ease: "back.out(1.7)",
         },
-        ">",
+        "<50%",
+      )
+      .to(
+        "#bloodBig",
+        {
+          autoAlpha: 1,
+          scaleX: 1,
+          duration: 0.8,
+          ease: "back.out(1.7)",
+        },
+        "<57%",
+      )
+      .to(
+        "#splatter",
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: "back.out(1.7)",
+        },
+        "<57%",
       )
       .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5")
 
-      .to(["#imgLogo", "#description"], { autoAlpha: 0, duration: 1 });
+      .to(["#imgLogo", "#bloodSmall", "#bloodBig", "#splatter"], { autoAlpha: 0, duration: 1 });
   }
 
   if (document.querySelector("#controls")) {

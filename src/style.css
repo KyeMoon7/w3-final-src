@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import "@fontsource/berkshire-swash";
+
 
 @import "lucide-static/font/lucide.css";
 
@@ -57,7 +57,7 @@
   color-scheme: "dark";
   --color-btnhover: oklch(27% 0.105 12.094);
   --color-cool: oklch(27% 0.105 12.094);
-  --color-base-100: oklch(31.2% 0.088 25.723);
+  --color-base-100: oklch(10.5% 0 0);
   --color-base-200: oklch(19.3% 0.077 26.042);
   --color-base-300: oklch(10.5% 0 0);
   --color-base-content: oklch(88% 0.062 18.334);
@@ -72,7 +72,7 @@
   --color-info: oklch(87% 0.065 274.039);
   --color-info-content: oklch(28% 0.091 267.935);
   --color-success: oklch(42.3% 0.245 27.325);
-  --color-success-content: oklch(26% 0.051 172.552);
+  --color-success-content: oklch(88% 0.062 18.334);
   --color-warning: oklch(80% 0.105 251.813);
   --color-warning-content: oklch(28% 0.066 53.813);
   --color-error: oklch(25% 0.092 26.042);
