@@ -309,7 +309,7 @@ export function gsapAnimations() {
       },
     });
 
-    gsap.set("#imgLogo", {
+    gsap.set(["#imgLogo", "#redOverlay"], {
       autoAlpha: 0,
     });
     const bulletTimeline = gsap.timeline({
@@ -318,18 +318,18 @@ export function gsapAnimations() {
         start: "top top",
         pin: true,
         scrub: true,
-        markers: true,
+               pinSpacing: false,
       },
     });
 
     bulletTimeline
-    
+
       .to("#imgLogo", {
         autoAlpha: 1,
         ease: "none",
         duration: 1,
       })
-        .to("#description", {
+      .to("#description", {
         autoAlpha: 0,
         duration: 1,
       })
@@ -338,18 +338,22 @@ export function gsapAnimations() {
         duration: 0.5,
       })
 
-      .to("#bullet", {
-        autoAlpha: 1,
-        duration: 3,
-        ease: "none",
-        motionPath: {
-          start: 0,
-          end: 1,
-          path: "#pathToFollow",
-          align: "#pathToFollow",
-          alignOrigin: [0.5, 0, 5],
+      .to(
+        "#bullet",
+        {
+          autoAlpha: 1,
+          duration: 3,
+          ease: "none",
+          motionPath: {
+            start: 0,
+            end: 1,
+            path: "#pathToFollow",
+            align: "#pathToFollow",
+            alignOrigin: [0.5, 0, 5],
+          },
         },
-      }, ">")
+        ">",
+      )
 
       .to(
         "#bloodSmall",
@@ -361,6 +365,7 @@ export function gsapAnimations() {
         },
         "<50%",
       )
+
       .to(
         "#bloodBig",
         {
@@ -382,53 +387,61 @@ export function gsapAnimations() {
         "<57%",
       )
       .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5")
+      .to(
+        "#redOverlay",
+        {
+          autoAlpha: 0.8,
+          duration: 2,
+          ease: "none",
+        },
+        "-=3",
+      )
 
-      .to(["#imgLogo", "#bloodSmall", "#bloodBig", "#splatter"], { autoAlpha: 0, duration: 1 });
+      .to(
+        ["#imgLogo", "#bloodSmall", "#bloodBig", "#splatter", "#redOverlay"],
+        {
+          delay: 1,
+          autoAlpha: 0,
+          duration: 1.5,
+        },
+      );
   }
 
-  if (document.querySelector("#controls")) {
-    gsap.set(["#addition", "#les-controles"], {
-      autoAlpha: 0,
-    });
-
-    /*const controlsEndTimeline = gsap.timeline({
+  if (document.querySelector("#controls-container")) {
+    const controlsEndTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: "#controls-container",
-        start: "top-bottom ",
-        end: "+=100%",
-
+        start: "top top",
+ 
+        pin: true,
+        scrub: true,
         markers: true,
       },
     });
 
     controlsEndTimeline
 
-      .to("#les-controles", {
-        autoAlpha: 1,
-        duration: 1,
-      })
       .fromTo(
         "#addition",
         {
           autoAlpha: 0,
-          y: 30,
+          scale: 0.9,
         },
         {
           autoAlpha: 1,
-          y: 0,
+          scale: 1,
           duration: 0.5,
         },
       )
 
       .to(
-        "#les-controles",
+        "#addition",
         {
           autoAlpha: 0,
           duration: 1,
-          immediateRender: false,
         },
-        "+=0.5",
-      );*/
+        "+=1",
+      );
   }
 
   if (document.querySelector("#conceptLevels")) {

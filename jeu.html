@@ -32,16 +32,14 @@
               </div>
               <ul
                 tabindex="-1"
-                class="menu menu-sm dropdown-content  rounded-box z-1 mt-3 w-52 p-2 shadow"
+                class="menu menu-sm dropdown-content rounded-box z-1 mt-3 w-52 p-2 shadow"
               >
                 <li><a href="index.html">Accueil</a></li>
                 <li><a class="menu-active" href="jeu.html">Jeu</a></li>
                 <li><a href="contact.html">Contact</a></li>
               </ul>
             </div>
-            <ul
-              class="menu hidden lg:flex menu-horizontal rounded-box"
-            >
+            <ul class="menu hidden lg:flex menu-horizontal rounded-box">
               <li><a href="index.html">Accueil</a></li>
               <li><a href="jeu.html" class="menu-active">Jeu</a></li>
               <li><a href="contact.html">Contact</a></li>
@@ -119,6 +117,7 @@
             id="scroll-bullet"
             class="hero h-screen overflow-hidden relative"
           >
+                      <div id="redOverlay" class="absolute inset-0 bg-error/80"></div>
             <svg
               class="z-30 w-full pointer-events-none"
               viewBox="0 0 3087 5"
@@ -165,7 +164,7 @@
               loading="lazy"
               id="bloodBig"
               src="src/assets/images/blood-big.webp"
-              class="w-xl object-contain "
+              class="w-xl object-contain"
               alt=""
             />
             <img
@@ -193,8 +192,8 @@
           </div>
 
           <div class="hero min-h-screen px-10" id="controls-container">
-            <div class="hero-content text-center">
-              <div class="max-w-3xl text-2xl">
+            <div  class="hero-content text-center">
+              <div  id="addition" class="max-w-3xl text-2xl">
                 <h1 class="text-5xl font-bold">Les contrôles</h1>
                 <p class="py-6">
                   Comme pour la plupart des jeux sur ordinateurs, on retrouve le
