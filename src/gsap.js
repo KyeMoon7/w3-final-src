@@ -181,19 +181,6 @@ export function gsapAnimations() {
         yPercent: -10,
         ease: "none",
       })
-      .to("#imgOne", {
-        delay: 3,
-        autoAlpha: 0,
-        duration: 2,
-        yPercent: 10,
-        ease: "linear",
-      })
-      .to("#imgTwo", {
-        autoAlpha: 0,
-        duration: 2,
-        yPercent: -10,
-        ease: "linear",
-      })
 
       .to("#footerAccueil", {
         yPercent: 0,
@@ -264,7 +251,7 @@ export function gsapAnimations() {
     gsap.set("#bloodSmall", {
       autoAlpha: 0,
       transformOrigin: "0% 50%",
-      scaleX: 0,
+      scale: 0,
       motionPath: {
         path: "#pathToFollow",
         align: "#pathToFollow",
@@ -276,7 +263,7 @@ export function gsapAnimations() {
     gsap.set("#bloodBig", {
       autoAlpha: 0,
       transformOrigin: "0% 50%",
-      scaleX: 0,
+      scale: 0,
       motionPath: {
         path: "#pathToFollow",
         align: "#pathToFollow",
@@ -286,7 +273,7 @@ export function gsapAnimations() {
       },
     });
 
-    gsap.set("#splatter", {
+    gsap.set(["#splatter", "#splatter2"], {
       autoAlpha: 0,
 
       scale: 0,
@@ -318,7 +305,7 @@ export function gsapAnimations() {
         start: "top top",
         pin: true,
         scrub: true,
-               pinSpacing: false,
+        pinSpacing: false,
       },
     });
 
@@ -359,8 +346,8 @@ export function gsapAnimations() {
         "#bloodSmall",
         {
           autoAlpha: 1,
-          scaleX: 1,
-          duration: 1,
+          scale: 1,
+          duration: 0.5,
           ease: "back.out(1.7)",
         },
         "<50%",
@@ -370,7 +357,7 @@ export function gsapAnimations() {
         "#bloodBig",
         {
           autoAlpha: 1,
-          scaleX: 1,
+          scale: 1,
           duration: 0.8,
           ease: "back.out(1.7)",
         },
@@ -379,14 +366,35 @@ export function gsapAnimations() {
       .to(
         "#splatter",
         {
-          autoAlpha: 1,
-          scale: 1,
+          rotationZ: 180,
+          xPercent: 5,
+          autoAlpha: 0.5,
+          scale: 0.5,
           duration: 0.8,
-          ease: "back.out(1.7)",
+          ease: "back.out(1)",
         },
         "<57%",
       )
-      .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "-=0.5")
+      .to(
+        "#splatter2",
+        {
+          xPercent: 5,
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: "back.out(1)",
+        },
+        ">",
+      )
+      .to(["#bloodSmall", "#bloodBig"], {
+        scale: 1.5,
+        xPercent: 3,
+        autoAlpha: 0,
+        duration: 1,
+        ease: "back.out(1.7)",
+      })
+
+      .to("#bullet", { autoAlpha: 0, duration: 0.5 }, "<-=1")
       .to(
         "#redOverlay",
         {
@@ -397,14 +405,11 @@ export function gsapAnimations() {
         "-=3",
       )
 
-      .to(
-        ["#imgLogo", "#bloodSmall", "#bloodBig", "#splatter", "#redOverlay"],
-        {
-          delay: 1,
-          autoAlpha: 0,
-          duration: 1.5,
-        },
-      );
+      .to(["#imgLogo", "#redOverlay", "#splatter", "#splatter2"], {
+        delay: 1,
+        autoAlpha: 0,
+        duration: 1.5,
+      });
   }
 
   if (document.querySelector("#controls-container")) {
@@ -412,7 +417,7 @@ export function gsapAnimations() {
       scrollTrigger: {
         trigger: "#controls-container",
         start: "top top",
- 
+        pinSpacing: false,
         pin: true,
         scrub: true,
         markers: true,
@@ -464,6 +469,7 @@ export function gsapAnimations() {
     gsap.set("#gallery a", {
       y: 30,
     });
+    gsap.set("#footerJeu", { yPercent: 100 });
 
     levelsTimeline
       .to("#conceptLevels", {
@@ -531,6 +537,11 @@ export function gsapAnimations() {
         stagger: 0.4,
         autoAlpha: 1,
         duration: 1,
+      })
+      .to("#footerJeu", {
+        yPercent: 0,
+        duration: 1.5,
+        ease: "power2.out",
       });
   }
 

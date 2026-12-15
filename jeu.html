@@ -117,7 +117,7 @@
             id="scroll-bullet"
             class="hero h-screen overflow-hidden relative"
           >
-                      <div id="redOverlay" class="absolute inset-0 bg-error/80"></div>
+            <div id="redOverlay" class="absolute inset-0 bg-error/80"></div>
             <svg
               class="z-30 w-full pointer-events-none"
               viewBox="0 0 3087 5"
@@ -150,7 +150,14 @@
               loading="lazy"
               id="splatter"
               src="src/assets/images/splatter.webp"
-              class="w-3xl object-contain"
+              class="h-full absolute inset-0 mx-auto object-contain pt-20"
+              alt=""
+            />
+            <img
+              loading="lazy"
+              id="splatter2"
+              src="src/assets/images/splatter.webp"
+              class="h-full absolute inset-0 mx-auto object-contain pt-20"
               alt=""
             />
             <img
@@ -192,8 +199,8 @@
           </div>
 
           <div class="hero min-h-screen px-10" id="controls-container">
-            <div  class="hero-content text-center">
-              <div  id="addition" class="max-w-3xl text-2xl">
+            <div class="hero-content text-center">
+              <div id="addition" class="max-w-3xl text-2xl">
                 <h1 class="text-5xl font-bold">Les contrôles</h1>
                 <p class="py-6">
                   Comme pour la plupart des jeux sur ordinateurs, on retrouve le
@@ -321,27 +328,6 @@
                 </div>
               </div>
             </div>
-            <!--<img
-              loading="lazy"
-              id="blood-red-gallery"
-              src="src/assets/images/blood-red.webp"
-              alt=""
-              class="absolute inset-0 w-full h-full object-contain pointer-events-none -z-0"
-            />
-            <img
-              loading="lazy"
-              id="blood-brown-gallery"
-              src="src/assets/images/blood-brown.webp"
-              alt=""
-              class="absolute inset-0 w-full h-full object-contain pointer-events-none -z-0"
-            />
-            <img
-              loading="lazy"
-              id="blood-light-gallery"
-              src="src/assets/images/blood-light.webp"
-              alt=""
-              class="absolute inset-0 w-full h-full object-contain pointer-events-none -z-0"
-            />-->
             <section
               id="gallery-section"
               class="min-h-screen flex justify-center items-center absolute inset-0"
@@ -404,29 +390,24 @@
         </main>
       </div>
 
-      <footer class="footer sm:footer-horizontal p-10 bg-base-200 bottom-0 m-0">
-        <aside>
-          <img
-            loading="lazy"
-            src="src/assets/images/logo.webp"
-            alt="logo"
-            width="50"
-            height="60"
-          />
-          <p>
+      <footer id="footerJeu"
+        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-base-content"
+      >
+        <aside class="p-5">
+          <p class="text-lg leading-tight ">
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
-        <nav>
-          <h6 class="footer-title">Médias</h6>
-          <div class="grid grid-flow-col gap-4">
+        <nav class="flex flex-col items-center justify-center w-full">
+          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+          <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                height="36"
-                width="36"
+                height="64"
+                width="64"
                 viewBox="0 0 245.371 220.736"
                 class="fill-current"
               >
@@ -439,8 +420,8 @@
               <svg
                 aria-label="YouTube"
                 xmlns="http://www.w3.org/2000/svg"
-                width="36"
-                height="36"
+                width="64"
+                height="64"
                 viewBox="0 0 24 24"
                 class="fill-current"
               >
@@ -451,8 +432,8 @@
             </a>
             <a href="https://www.instagram.com/smooth_brained_puppy/">
               <svg
-                width="36"
-                height="36"
+                width="64"
+                height="64"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -469,7 +450,6 @@
         </nav>
       </footer>
     </div>
-    <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

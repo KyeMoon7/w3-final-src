@@ -9,7 +9,7 @@
 
   <body>
     <div id="Page" class="grid grid-rows-[auto_1fr_auto]">
-      <img
+      <!--<img
         loading="lazy"
         id="overlayLeft"
         class="left-0 h-screen z-13 fixed w-[55vw]"
@@ -54,7 +54,7 @@
           stroke-linecap="round"
           stroke="oklch(42.3% 0.245 27.325)"
         />
-      </svg>
+      </svg>-->
 
       <header class="fixed w-full top-0 z-10">
         <div class="navbar text-neutral-content">
@@ -244,32 +244,24 @@
         </main>
       </div>
 
-      <footer
-        id="footerAccueil"
-        class="footer sm:footer-horizontal bottom-0 p-10 fixed left-0 w-full z-20 text-neutral-content"
+      <footer id="footerAccueil"
+        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-base-content"
       >
-        <aside>
-          <img
-            loading="lazy"
-            src="src/assets/images/logo.webp"
-            alt="logo"
-            width="50"
-            height="60"
-          />
-          <p>
+        <aside class="p-5">
+          <p class="text-lg leading-tight ">
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
-        <nav>
-          <h6 class="footer-title">Médias</h6>
-          <div class="grid grid-flow-col gap-4">
+        <nav class="flex flex-col items-center justify-center w-full">
+          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+          <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                height="36"
-                width="36"
+                height="64"
+                width="64"
                 viewBox="0 0 245.371 220.736"
                 class="fill-current"
               >
@@ -282,8 +274,8 @@
               <svg
                 aria-label="YouTube"
                 xmlns="http://www.w3.org/2000/svg"
-                width="36"
-                height="36"
+                width="64"
+                height="64"
                 viewBox="0 0 24 24"
                 class="fill-current"
               >
@@ -294,8 +286,8 @@
             </a>
             <a href="https://www.instagram.com/smooth_brained_puppy/">
               <svg
-                width="36"
-                height="36"
+                width="64"
+                height="64"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
