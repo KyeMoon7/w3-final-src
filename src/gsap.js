@@ -208,34 +208,34 @@ export function gsapAnimations() {
       motionPath: {
         path: "#pathToFollow",
         align: "#pathToFollow",
-        alignOrigin: [0.5, 0.5],
-        start: 0.58,
-        end: 0.58,
+        alignOrigin: [0, 0.5],
+        start: 0.5,
+        end: 0.5,
       },
     });
     gsap.set("#bloodBig", {
       autoAlpha: 0,
-      transformOrigin: "0% 50%",
+      transformOrigin: "50% 50%",
       scale: 0,
       motionPath: {
         path: "#pathToFollow",
         align: "#pathToFollow",
-        alignOrigin: [0.5, 0.5],
-        start: 0.6,
-        end: 0.6,
+        alignOrigin: [0, 0.5],
+        start: 0.5,
+        end: 0.5,
       },
     });
 
     gsap.set(["#splatter", "#splatter2"], {
       autoAlpha: 0,
-
+      transformOrigin: "50% 50%",
       scale: 0,
       motionPath: {
         path: "#pathToFollow",
         align: "#pathToFollow",
         alignOrigin: [0.5, 0.5],
-        start: 0.65,
-        end: 0.65,
+        start: 0.75,
+        end: 0.75,
       },
     });
     gsap.set("#bullet", {
