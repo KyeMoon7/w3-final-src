@@ -21,12 +21,14 @@ export function gsapAnimations() {
       preventDefault: true,
     });
 
+    const video = document.getElementById("film");
+    const musique = document.querySelector("#musique");
     const intro = gsap.timeline({
       onComplete: () => {
         lockScroll.kill();
       },
     });
-    gsap.set([/*"#bg-2",*/ "#imgOne", "#imgTwo"], {
+    gsap.set(["#imgOne", "#imgTwo"], {
       autoAlpha: 0,
     });
 
@@ -96,14 +98,22 @@ export function gsapAnimations() {
           autoAlpha: 0,
           duration: 1,
           ease: "power1.inOut",
+          onComplete: ()=>{
+            if(!musique.play()){
+              musique.play();
+            }
+          }
         },
         ">",
+      )
+      .to(
+        video,
+        {
+          display: "block",
+        },
+        "<",
       );
-  }
 
-  const video = document.getElementById("film");
-
-  if (video) {
     gsap.to("#arrowDown", {
       y: 15,
       duration: 0.5,
@@ -165,11 +175,11 @@ export function gsapAnimations() {
       .to("#bg-2", {
         maskPosition: "0% 0%",
         webkitMaskPosition: "0% 0%",
-        duration: 3,
+        duration: 1,
         ease: "power2.out",
       })
       .to("#imgOne", {
-        delay: 3,
+        delay: 1,
         autoAlpha: 1,
         duration: 1,
         yPercent: 10,
@@ -187,63 +197,6 @@ export function gsapAnimations() {
         duration: 1.5,
         ease: "power2.out",
       });
-    /* .to(
-        ["#overlayVid", "#film", "#arrowDown"],
-        {
-          autoAlpha: 0,
-          ease: "none",
-          duration: 1,
-        },
-        ">",
-      );*/
-
-    /*  const sceneTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#imgScroll",
-        start: "top top",
-        pin: true,
-        scrub: true,
-        toggleActions: "play none none reverse"
-      },
-    });
-    sceneTimeline*/
-    /* gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: "#imgScroll",
-          start: "top top",
-          scrub: true,
-          pinSpacing: false,
-          markers: true,
-        },
-      })
-
-      .to("#imgOne", {
-        delay: 3,
-        autoAlpha: 1,
-        duration: 1,
-        yPercent: 10,
-        ease: "none",
-      })
-      .to("#imgTwo", {
-        autoAlpha: 1,
-        duration: 1,
-        yPercent: -10,
-        ease: "none",
-      })
-      .to("#imgOne", {
-        delay: 3,
-        autoAlpha: 0,
-        duration: 2,
-        yPercent: 10,
-        ease: "linear",
-      })
-      .to("#imgTwo", {
-        autoAlpha: 0,
-        duration: 2,
-        yPercent: -10,
-        ease: "linear",
-      });*/
   }
   // Jeu
 
@@ -410,9 +363,7 @@ export function gsapAnimations() {
         autoAlpha: 0,
         duration: 1.5,
       });
-  }
 
-  if (document.querySelector("#controls-container")) {
     const controlsEndTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: "#controls-container",
@@ -420,7 +371,6 @@ export function gsapAnimations() {
         pinSpacing: false,
         pin: true,
         scrub: true,
-        markers: true,
       },
     });
 
@@ -447,9 +397,7 @@ export function gsapAnimations() {
         },
         "+=1",
       );
-  }
 
-  if (document.querySelector("#conceptLevels")) {
     gsap.set(
       ["#conceptLevels", "#levelOne", "#levelTT", "#levelFour", "#gallery a"],
       {
@@ -546,24 +494,6 @@ export function gsapAnimations() {
   }
 
   if (document.querySelector("#bloodContact")) {
-    gsap.set(
-      ["#blood-brown-contact", "#blood-red-contact", "#blood-light-contact"],
-      {
-        autoAlpha: 0,
-        scale: 0,
-      },
-    );
-    const contactTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#bloodContact",
-        start: "top top",
-        pin: true,
-        scrub: true,
-      },
-    });
-
-    contactTimeline;
-
     const txt = SplitText.create("#cta", { type: "chars" });
 
     gsap.from(txt.chars, {

@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-
-
 @import "lucide-static/font/lucide.css";
 
 @import "@fontsource/medievalsharp";
@@ -10,7 +8,6 @@
   themes:
     light-mode --default,
     dark-mode --prefersdark;
-
 }
 
 @plugin "daisyui/theme" {
@@ -48,6 +45,7 @@
   --depth: 1;
   --noise: 1;
   --color-cool: oklch(27% 0.105 232.2);
+  --color-form: oklch(92.2% 0.045 273.8);
 }
 
 @plugin "daisyui/theme" {
@@ -85,10 +83,12 @@
   --border: 1px;
   --depth: 1;
   --noise: 1;
+  --color-form: oklch(19.3% 0.077 26.042);
 }
 
 @theme {
   --font-sans: "MedievalSharp";
   --color-cool: oklch(27% 0.105 232.2);
   --color-btnhover: oklch(27% 0.105 232.2);
+  --color-form: oklch(92.2% 0.045 273.8);
 }

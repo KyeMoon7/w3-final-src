@@ -113,41 +113,19 @@
         </div>
       </header>
 
-      <div class="grid bg-base-100">
+      <div class="grid">
         <main>
           <div id="bloodContact" class="relative min-h-screen overflow-hidden">
             <div class="hero relative h-screen">
               <img
                 loading="lazy"
                 id="bgContact"
-                src="src/assets/images/background.webp"
+                src="src/assets/images/background_contact.webp"
                 alt=""
                 class="fixed inset-0 w-full h-full object-cover pointer-events-none"
               />
-              <img
-                loading="lazy"
-                id="blood-red-contact"
-                src="src/assets/images/blood-red.webp"
-                alt=""
-                class="absolute inset-0 w-full h-full object-contain pointer-events-none"
-              />
-              <img
-                loading="lazy"
-                id="blood-brown-contact"
-                src="src/assets/images/blood-brown.webp"
-                alt=""
-                class="absolute inset-0 w-full h-full object-contain pointer-events-none"
-              />
-              <img
-                loading="lazy"
-                id="blood-light-contact"
-                src="src/assets/images/blood-light.webp"
-                alt=""
-                class="absolute inset-0 w-full h-full object-contain pointer-events-none"
-              />
-
               <div class="hero-content text-center flex flex-col">
-                <h1 id="cta" class="mb-5 text-6xl font-bold text-cool">
+                <h1 id="cta" class="mb-5 text-6xl font-bold text-neutral-content">
                   Des questions?
                 </h1>
                 <form id="formulaire-contact" class="flex flex-col gap-4 w-xl">
@@ -157,7 +135,7 @@
                       type="email"
                       name="courriel"
                       placeholder="Courriel"
-                      class="input w-full bg-base-200 dark:bg-base-100"
+                      class="input w-full bg-form"
                       required
                     />
                   </label>
@@ -168,7 +146,7 @@
                       type="text"
                       name="sujet"
                       placeholder="Sujet"
-                      class="input w-full bg-base-200"
+                      class="input w-full bg-form"
                       required
                     />
                   </label>
@@ -178,7 +156,7 @@
                     <textarea
                       name="message"
                       placeholder="Message"
-                      class="textarea w-full bg-base-200"
+                      class="textarea w-full bg-form"
                       required
                     ></textarea>
                   </label>
@@ -198,13 +176,19 @@
           </div>
         </main>
       </div>
-      <footer
-        class="footer flex justify-center gap-5  sm:footer-horizontal bottom-0 p-10 fixed  left-0 w-full z-10 text-neutral-content"
+       <footer id="footerJeu"
+        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
       >
-        
-        <nav>
-          <h6 class="footer-title text-2xl w-full text-center">Médias</h6>
-          <div class="grid grid-flow-col gap-5 w-full justify-center">
+        <aside class="p-5">
+          <p class="text-lg leading-tight ">
+            Projet étudiant réalisé par Kye (MoonLightK7). <br />
+            Techniques d'intégration multimédia, Collège Montmorency.<br />
+            Non affilié aux titulaires des droits.<br />
+          </p>
+        </aside>
+        <nav class="flex flex-col items-center justify-center w-full">
+          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+          <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -249,16 +233,7 @@
               </svg>
             </a>
           </div>
-          <p class="text-lg text-center pt-5">
-            Projet étudiant réalisé par Kye (MoonLightK7). <br />
-            Techniques d'intégration multimédia, Collège Montmorency.<br />
-            Non affilié aux titulaires des droits.<br />
-          </p>
         </nav>
-
-          
-          
-
       </footer>
     </div>
     <script type="module" src="/src/main.js"></script>

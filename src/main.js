@@ -11,7 +11,6 @@ const musique = document.querySelector("#musique");
 const btnLecture = document.querySelector("#btn-lecture");
 
 
-
 if(btnLecture){
 btnLecture.addEventListener("click", function lecture() {
   if (!musique.paused) {
