@@ -245,11 +245,11 @@
               </video>
               <div class="absolute inset-0 bg-base-300/50"></div>
               <div class="hero-content flex-col lg:flex-row">
-                <div class="w-screen text-3xl w-full">
+                <div class=" w-full">
                   <h1 class="mb-5 text-6xl font-bold text-neutral-content">
                     Concept
                   </h1>
-                  <p class="py-6 text-neutral-content">
+                  <p class="py-6 text-neutral-content text-3xl">
                     Pour jouer au jeu, c'est simple. Sans issues est diviser en
                     3 niveaux (4 selon certain choix). Le but est de se
                     découvrir. Avez-vous vraiment le sense critique que vous
@@ -330,11 +330,11 @@
             </div>
             <section
               id="gallery-section"
-              class="min-h-screen flex justify-center items-center absolute inset-0"
+              class="  w-full flex justify-center items-center absolute inset-0 mt-0"
             >
               <div
                 id="gallery"
-                class="pswp-gallery grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto py-10"
+                class="pswp-gallery grid grid-cols-1 sm:grid-cols-3 gap-6 w-6xl pt-0  mx-auto p-10"
               >
                 <a
                   href="src/assets/images/niveauOne.webp"
@@ -345,31 +345,31 @@
                   <img
                     loading="lazy"
                     src="src/assets/images/niveauOne.webp"
-                    class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                     alt=""
                 /></a>
                 <a
                   href="src/assets/images/background.webp"
                   data-pswp-width="2194"
                   data-pswp-height="759"
-                  class="overflow-hidden rounded-xl shadow-lg group"
+                  class="overflow-hidden rounded-xl shadow-lg group col-span-2 md:col-span-1"
                 >
                   <img
                     loading="lazy"
                     src="src/assets/images/background.webp"
-                    class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                     alt=""
                 /></a>
                 <a
                   href="src/assets/images/crowd.webp"
                   data-pswp-width="1898"
                   data-pswp-height="926"
-                  class="overflow-hidden rounded-xl shadow-lg group"
+                  class="overflow-hidden rounded-xl shadow-lg group col-span-2 md:col-span-1"
                 >
                   <img
                     loading="lazy"
                     src="src/assets/images/crowd.webp"
-                    class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                     alt=""
                 /></a>
                 <a
@@ -381,27 +381,27 @@
                   <img
                     loading="lazy"
                     src="src/assets/images/banner.webp"
-                    class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                     alt=""
                 /></a>
               </div>
             </section>
           </div>
         </main>
-      </div>
 
+      </div>
       <footer id="footerJeu"
-        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-base-content"
+        class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10  text-base-content"
       >
         <aside class="p-5">
-          <p class="text-lg leading-tight ">
+          <p class="md:text-lg text-sm w-full leading-tight text-center md:text-start">
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
-        <nav class="flex flex-col items-center justify-center w-full">
-          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+        <nav class="flex flex-col items-center justify-center w-full h-16">
+          <h6 class="footer-title text:lg md:text-2xl w-full text-center m-0">Médias</h6>
           <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg

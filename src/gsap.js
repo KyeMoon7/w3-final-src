@@ -98,11 +98,11 @@ export function gsapAnimations() {
           autoAlpha: 0,
           duration: 1,
           ease: "power1.inOut",
-          onComplete: ()=>{
-            if(!musique.play()){
+          onComplete: () => {
+            if (!musique.play()) {
               musique.play();
             }
-          }
+          },
         },
         ">",
       )
@@ -182,13 +182,13 @@ export function gsapAnimations() {
         delay: 1,
         autoAlpha: 1,
         duration: 1,
-        yPercent: 10,
+        yPercent: 5,
         ease: "none",
       })
       .to("#imgTwo", {
         autoAlpha: 1,
         duration: 1,
-        yPercent: -10,
+        yPercent: -5,
         ease: "none",
       })
 
@@ -404,6 +404,11 @@ export function gsapAnimations() {
         autoAlpha: 0,
       },
     );
+    gsap.set("#gallery a", {
+      y: 30,
+    });
+    gsap.set("#footerJeu", { yPercent: 100 });
+
     const levelsTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: ".levels",
@@ -413,12 +418,6 @@ export function gsapAnimations() {
         end: "+=700%",
       },
     });
-
-    gsap.set("#gallery a", {
-      y: 30,
-    });
-    gsap.set("#footerJeu", { yPercent: 100 });
-
     levelsTimeline
       .to("#conceptLevels", {
         autoAlpha: 1,
@@ -481,16 +480,187 @@ export function gsapAnimations() {
         "+=0.5",
       )
       .to("#gallery a", {
-        y: 0,
+        yPercent: -35,
         stagger: 0.4,
         autoAlpha: 1,
         duration: 1,
       })
-      .to("#footerJeu", {
-        yPercent: 0,
-        duration: 1.5,
-        ease: "power2.out",
-      });
+
+      .to(
+        "#footerJeu",
+        {
+          yPercent: 0,
+          duration: 1,
+          ease: "power2.out",
+        },
+        "-=0.5",
+      );
+
+
+
+    /*     let mm = gsap.matchMedia();
+    mm.add("(max-width:767px)", () => {
+      levelsTimeline
+        .to("#conceptLevels", {
+          autoAlpha: 1,
+          duration: 1,
+        })
+        .to(
+          "#conceptLevels",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelOne",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelOne",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelTT",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelTT",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelFour",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelFour",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to("#gallery a", {
+          yPercent: -60,
+          stagger: 0.4,
+          autoAlpha: 1,
+          duration: 1,
+        })
+
+        .to(
+          "#footerJeu",
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: "power2.out",
+          },
+          "-=0.5",
+        );
+    });
+
+    mm.add("(min-width:768px)", () => {
+      levelsTimeline
+        .to("#conceptLevels", {
+          autoAlpha: 1,
+          duration: 1,
+        })
+        .to(
+          "#conceptLevels",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelOne",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelOne",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelTT",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelTT",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#levelFour",
+          {
+            autoAlpha: 1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(
+          "#levelFour",
+          {
+            autoAlpha: 0,
+            duration: 1,
+          },
+          "+=0.5",
+        )
+        .to(
+          "#gallery a",
+          {
+            yPercent: -30,
+            stagger: 0.4,
+            autoAlpha: 1,
+            duration: 3,
+          },
+          ">",
+        )
+        .to(
+          "#footerJeu",
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: "power2.out",
+          },
+          "-=0.5",
+        );
+    });*/
   }
 
   if (document.querySelector("#bloodContact")) {

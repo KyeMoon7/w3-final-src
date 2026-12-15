@@ -17,7 +17,7 @@
                 <svg
                   aria-label="Menu"
                   xmlns="http://www.w3.org/2000/svg"
-                  class="h- w-5"
+                  class="h- w-5 text-neutral-content"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -113,9 +113,9 @@
         </div>
       </header>
 
-      <div class="grid">
+      <div class="grid grid-rows-[auto_1fr_auto]">
         <main>
-          <div id="bloodContact" class="relative min-h-screen overflow-hidden">
+          <div id="bloodContact" class="relative h-screen overflow-hidden">
             <div class="hero relative h-screen">
               <img
                 loading="lazy"
@@ -128,7 +128,7 @@
                 <h1 id="cta" class="mb-5 text-6xl font-bold text-neutral-content">
                   Des questions?
                 </h1>
-                <form id="formulaire-contact" class="flex flex-col gap-4 w-xl">
+                <form id="formulaire-contact" class="flex flex-col gap-4 w-full md:w-xl">
                   <label class="floating-label">
                     <span>Courriel</span>
                     <input
@@ -177,17 +177,21 @@
         </main>
       </div>
        <footer id="footerJeu"
-        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
+         class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
       >
         <aside class="p-5">
-          <p class="text-lg leading-tight ">
+          <p
+            class="md:text-lg text-sm w-full leading-tight text-center md:text-start"
+          >
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
-        <nav class="flex flex-col items-center justify-center w-full">
-          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+        <nav class="flex flex-col items-center justify-center w-full h-16">
+          <h6 class="footer-title text:lg md:text-2xl w-full text-center m-0">
+            Médias
+          </h6>
           <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg

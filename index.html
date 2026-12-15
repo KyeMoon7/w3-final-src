@@ -59,7 +59,11 @@
         <div class="navbar text-neutral-content">
           <div class="navbar-start">
             <div class="dropdown lg:hidden">
-              <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+              <div
+                tabindex="0"
+                role="button"
+                class="btn btn-ghost btn-circle text-neutral-content"
+              >
                 <svg
                   aria-label="Menu"
                   xmlns="http://www.w3.org/2000/svg"
@@ -111,7 +115,6 @@
                 id="musique"
                 src="src/assets/audios/ambiance.mp3"
                 loop
-
               ></audio>
             </div>
 
@@ -167,6 +170,7 @@
               id="film"
               muted
               loop
+              playsinline
               class="absolute inset-0 size-full object-cover m-0 hidden"
             >
               <source
@@ -182,13 +186,11 @@
               class="text-neutral-content scale-500 fixed icon-chevron-down self-end m-20"
             ></span>
             <div class="relative text-center">
-              <div id="scroll" class="hero-content text-center flex-col p-0">
+              <div id="scroll" class="hero-content text-center flex-col justify-center w-full h-full p-0">
                 <iframe
-                  class="rounded-xl"
                   frameborder="0"
                   src="https://itch.io/embed/5399096"
-                  width="552"
-                  height="167"
+                  class="w-full h-full"
                   ><a href="https://moonlightk7.itch.io/sans-issues"
                     >Sans Issues by MoonLightK7</a
                   ></iframe
@@ -196,7 +198,7 @@
 
                 <div
                   id="playInfo"
-                  class="flex flex-row justify-between w-full gap-4"
+                  class="flex flex-row justify-between w-full gap-4 mt-6"
                 >
                   <div class="text text-neutral-content">
                     <p class="font-bold text-2xl">10 Décembre 2026</p>
@@ -206,7 +208,7 @@
                   <div
                     class="justify-center items-center flex-col flex gap-4 z-50"
                   >
-                    <a href="jeu.html" class="btn btn-neutral w-xs"
+                    <a href="jeu.html" class="btn btn-neutral md:w-xs"
                       >Informations du jeu</a
                     >
                   </div>
@@ -225,7 +227,7 @@
 
             <div
               id="img"
-              class="w-full justify-center h-full flex flex-col z-2 p-20"
+              class="w-full justify-center h-full flex flex-col z-2 p-20 gap-10 md:gap-2"
             >
               <img
                 loading="lazy"
@@ -243,18 +245,23 @@
         </main>
       </div>
 
-      <footer id="footerAccueil"
-        class="footer grid bottom-0 left-0 fixed grid-cols-3 items-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
+      <footer
+        id="footerAccueil"
+        class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
       >
         <aside class="p-5">
-          <p class="text-lg leading-tight ">
+          <p
+            class="md:text-lg text-sm w-full leading-tight text-center md:text-start"
+          >
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
-        <nav class="flex flex-col items-center justify-center w-full">
-          <h6 class="footer-title text-2xl w-full text-center m-0">Médias</h6>
+        <nav class="flex flex-col items-center justify-center w-full h-16">
+          <h6 class="footer-title text:lg md:text-2xl w-full text-center m-0">
+            Médias
+          </h6>
           <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg
