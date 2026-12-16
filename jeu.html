@@ -147,20 +147,26 @@
             </svg>
 
             <img
+              width="1024"
+              height="894"
               loading="lazy"
               id="splatter"
               src="src/assets/images/splatter.webp"
-              class="h-full absolute inset-0 mx-auto object-contain pt-20"
+              class="h-full absolute inset-0 mx-auto object-contain"
               alt=""
             />
             <img
+              width="1024"
+              height="894"
               loading="lazy"
               id="splatter2"
               src="src/assets/images/splatter.webp"
-              class="h-full absolute inset-0 mx-auto object-contain pt-20"
+              class="h-full absolute inset-0 mx-auto object-contain"
               alt=""
             />
             <img
+              width="256"
+              height="447"
               loading="lazy"
               id="bloodSmall"
               src="src/assets/images/blood-small.webp"
@@ -168,6 +174,8 @@
               alt=""
             />
             <img
+              width="1024"
+              height="894"
               loading="lazy"
               id="bloodBig"
               src="src/assets/images/blood-big.webp"
@@ -175,6 +183,8 @@
               alt=""
             />
             <img
+              width="592"
+              height="904"
               loading="lazy"
               id="imgLogo"
               src="src/assets/images/logo.webp"
@@ -234,18 +244,19 @@
               class="hero min-h-screen text-center absolute inset-0"
             >
               <video
-                class="inset-0 size-full object-cover m-0"
+                id="glitch"
+                class="inset-0 size-full object-cover m-0 hidden"
                 alt="mp4"
                 muted
                 playsinline
                 loop
                 autoplay
               >
-                <source src="src/assets/video/glitch.mp4" type="video/mp4" />
+                <source src="src/assets/video/glitch.webm" type="video/webm" />
               </video>
               <div class="absolute inset-0 bg-base-300/50"></div>
               <div class="hero-content flex-col lg:flex-row">
-                <div class=" w-full">
+                <div class="w-full">
                   <h1 class="mb-5 text-6xl font-bold text-neutral-content">
                     Concept
                   </h1>
@@ -268,7 +279,9 @@
                 loading="lazy"
                 src="src/assets/images/niveauOne.webp"
                 alt=""
-                class="min-h-screen w-screen object-cover overflow-hidden opacity-50"
+                width="1376"
+                height="721"
+                class="h-screen w-screen object-cover overflow-hidden opacity-50 aspect-[1376/721]"
               />
               <div class="hero-content flex-col">
                 <div class="text-3xl w-full">
@@ -289,6 +302,8 @@
               class="hero min-h-screen text-center absolute inset-0"
             >
               <img
+                width="1885"
+                height="552"
                 loading="lazy"
                 src="src/assets/images/niveauTwo.webp"
                 alt=""
@@ -312,6 +327,8 @@
               class="hero min-h-screen text-center absolute inset-0"
             >
               <img
+                width="1883"
+                height="928"
                 loading="lazy"
                 src="src/assets/images/end.webp"
                 alt=""
@@ -330,11 +347,11 @@
             </div>
             <section
               id="gallery-section"
-              class="  w-full flex justify-center items-center absolute inset-0 mt-0"
+              class="w-full flex justify-center items-center absolute inset-0 mt-0"
             >
               <div
                 id="gallery"
-                class="pswp-gallery grid grid-cols-1 sm:grid-cols-3 gap-6 w-6xl pt-0  mx-auto p-10"
+                class="pswp-gallery grid grid-cols-1 sm:grid-cols-3 gap-6 w-6xl pt-0 mx-auto p-10"
               >
                 <a
                   href="src/assets/images/niveauOne.webp"
@@ -343,6 +360,8 @@
                   class="overflow-hidden rounded-xl shadow-lg group col-span-2"
                 >
                   <img
+                    width="1376"
+                    height="721"
                     loading="lazy"
                     src="src/assets/images/niveauOne.webp"
                     class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -355,6 +374,8 @@
                   class="overflow-hidden rounded-xl shadow-lg group col-span-2 md:col-span-1"
                 >
                   <img
+                    width="2194"
+                    height="759"
                     loading="lazy"
                     src="src/assets/images/background.webp"
                     class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -367,6 +388,8 @@
                   class="overflow-hidden rounded-xl shadow-lg group col-span-2 md:col-span-1"
                 >
                   <img
+                    width="1898"
+                    height="926"
                     loading="lazy"
                     src="src/assets/images/crowd.webp"
                     class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -379,6 +402,8 @@
                   class="overflow-hidden rounded-xl shadow-lg group col-span-2"
                 >
                   <img
+                    width="2048"
+                    height="519"
                     loading="lazy"
                     src="src/assets/images/banner.webp"
                     class="w-full h-24 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -388,20 +413,24 @@
             </section>
           </div>
         </main>
-
       </div>
-      <footer id="footerJeu"
-        class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10  text-base-content"
+      <footer
+        id="footerJeu"
+        class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-base-content"
       >
         <aside class="p-5">
-          <p class="md:text-lg text-sm w-full leading-tight text-center md:text-start">
+          <p
+            class="md:text-lg text-sm w-full leading-tight text-center md:text-start"
+          >
             Projet étudiant réalisé par Kye (MoonLightK7). <br />
             Techniques d'intégration multimédia, Collège Montmorency.<br />
             Non affilié aux titulaires des droits.<br />
           </p>
         </aside>
         <nav class="flex flex-col items-center justify-center w-full h-16">
-          <h6 class="footer-title text:lg md:text-2xl w-full text-center m-0">Médias</h6>
+          <h6 class="footer-title text:lg md:text-2xl w-full text-center m-0">
+            Médias
+          </h6>
           <div class="grid grid-flow-col gap-5 justify-center">
             <a href="https://moonlightk7.itch.io/sans-issues">
               <svg

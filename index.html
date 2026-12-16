@@ -10,6 +10,8 @@
   <body>
     <div id="Page" class="grid grid-rows-[auto_1fr_auto]">
       <img
+        height="2048"
+        width="2048"
         loading="lazy"
         id="overlayLeft"
         class="left-0 h-screen z-13 fixed w-[55vw]"
@@ -17,6 +19,8 @@
         alt="Page Overlay"
       />
       <img
+        height="2048"
+        width="2048"
         loading="lazy"
         id="overlayRight"
         class="right-0 h-screen z-13 fixed w-[55vw]"
@@ -24,6 +28,8 @@
         alt="Page Overlay"
       />
       <img
+        width="1895"
+        height="930"
         loading="lazy"
         src="src/assets/images/background-display.webp"
         class="h-screen w-screen object-cover z-11 fixed"
@@ -186,8 +192,12 @@
               class="text-neutral-content scale-500 fixed icon-chevron-down self-end m-20"
             ></span>
             <div class="relative text-center">
-              <div id="scroll" class="hero-content text-center flex-col justify-center w-full h-full p-0">
-                <iframe class="w-full max-w-[400px]"
+              <div
+                id="scroll"
+                class="hero-content text-center flex-col justify-center w-full h-full p-0"
+              >
+                <iframe
+                  class="w-full max-w-[400px]"
                   frameborder="0"
                   src="https://itch.io/embed/5399096"
                   ><a href="https://moonlightk7.itch.io/sans-issues"
@@ -220,20 +230,25 @@
               loading="lazy"
               id="bg-2"
               src="src/assets/images/background-display.webp"
-              class="min-h-screen w-screen object-cover"
-              alt=""
+              class="top-0 h-full w-full object-cover absolute"
+              width="1895"
+              height="930"
             />
 
             <div
               id="img"
-              class="w-full justify-center h-full flex flex-col z-2 p-20 gap-10 md:gap-2"
+              class="w-full justify-center h-screen flex flex-col z-2 p-20 gap-10 md:gap-2"
             >
               <img
+                width="1895"
+                height="930"
                 loading="lazy"
                 id="imgOne"
                 src="src/assets/images/displaySnow.webp"
                 class="object-cover w-2xl self-start rounded-2xl z-2"
               /><img
+                width="1898"
+                height="926"
                 loading="lazy"
                 id="imgTwo"
                 src="src/assets/images/crowd.webp"

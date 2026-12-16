@@ -39,9 +39,7 @@
                 <li><a class="menu-active" href="contact.html">Contact</a></li>
               </ul>
             </div>
-            <ul
-              class="menu hidden lg:flex menu-horizontal rounded-box"
-            >
+            <ul class="menu hidden lg:flex menu-horizontal rounded-box">
               <li><a href="index.html">Accueil</a></li>
               <li><a href="jeu.html">Jeu</a></li>
               <li><a href="contact.html " class="menu-active">Contact</a></li>
@@ -60,7 +58,7 @@
           </div>
           <div class="navbar-end flex gap-4">
             <div class="buttons flex justify-center gap-4">
-              <button id="btn-lecture" class="btn">
+              <button id="btn-lecture" class="btn ml-5">
                 <span class="icon-headphones"></span>
               </button>
               <audio
@@ -118,17 +116,25 @@
           <div id="bloodContact" class="relative h-screen overflow-hidden">
             <div class="hero relative h-screen">
               <img
+                width="2194"
+                height="759"
                 loading="lazy"
                 id="bgContact"
                 src="src/assets/images/background_contact.webp"
                 alt=""
                 class="fixed inset-0 w-full h-full object-cover pointer-events-none"
               />
-              <div class="hero-content text-center flex flex-col">
-                <h1 id="cta" class="mb-5 text-6xl font-bold text-neutral-content">
+              <div class="hero-content text-center flex flex-col fixed">
+                <h1
+                  id="cta"
+                  class="mb-5 text-6xl font-bold text-neutral-content"
+                >
                   Des questions?
                 </h1>
-                <form id="formulaire-contact" class="flex flex-col gap-4 w-full md:w-xl">
+                <form
+                  id="formulaire-contact"
+                  class="flex flex-col gap-4 w-full md:w-xl"
+                >
                   <label class="floating-label">
                     <span>Courriel</span>
                     <input
@@ -161,7 +167,11 @@
                     ></textarea>
                   </label>
 
-                  <button type="submit" id="btn-glitch" class="btn btn-primary">
+                  <button
+                    type="submit"
+                    id="btn-glitch"
+                    class="btn btn-primary z-50"
+                  >
                     Envoyer
                   </button>
 
@@ -176,8 +186,9 @@
           </div>
         </main>
       </div>
-       <footer id="footerJeu"
-         class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal p-10 w-full z-10 text-neutral-content"
+      <footer
+        id="footerJeu"
+        class="footer grid bottom-0 left-0 fixed md:grid-cols-3 items-center justify-center gap-5 sm:footer-horizontal px-10 w-full z-9 text-neutral-content"
       >
         <aside class="p-5">
           <p

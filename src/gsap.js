@@ -201,6 +201,9 @@ export function gsapAnimations() {
   // Jeu
 
   if (document.querySelector("#scroll-bullet")) {
+    gsap.set("#pathToFollow", {
+      y: -100,
+    });
     gsap.set("#bloodSmall", {
       autoAlpha: 0,
       transformOrigin: "0% 50%",
@@ -215,7 +218,7 @@ export function gsapAnimations() {
     });
     gsap.set("#bloodBig", {
       autoAlpha: 0,
-      transformOrigin: "50% 50%",
+      transformOrigin: "0% 50%",
       scale: 0,
       motionPath: {
         path: "#pathToFollow",
@@ -258,7 +261,7 @@ export function gsapAnimations() {
         start: "top top",
         pin: true,
         scrub: true,
-        pinSpacing: false,
+        end: "+=3000",
       },
     });
 
@@ -396,7 +399,8 @@ export function gsapAnimations() {
           duration: 1,
         },
         "+=1",
-      );
+      )
+      ;
 
     gsap.set(
       ["#conceptLevels", "#levelOne", "#levelTT", "#levelFour", "#gallery a"],
@@ -419,10 +423,13 @@ export function gsapAnimations() {
       },
     });
     levelsTimeline
+      .to("#glitch", {
+        display: "block",
+      })
       .to("#conceptLevels", {
         autoAlpha: 1,
         duration: 1,
-      })
+      },"<")
       .to(
         "#conceptLevels",
         {
@@ -496,171 +503,6 @@ export function gsapAnimations() {
         "-=0.5",
       );
 
-
-
-    /*     let mm = gsap.matchMedia();
-    mm.add("(max-width:767px)", () => {
-      levelsTimeline
-        .to("#conceptLevels", {
-          autoAlpha: 1,
-          duration: 1,
-        })
-        .to(
-          "#conceptLevels",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelOne",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelOne",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelTT",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelTT",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelFour",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelFour",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to("#gallery a", {
-          yPercent: -60,
-          stagger: 0.4,
-          autoAlpha: 1,
-          duration: 1,
-        })
-
-        .to(
-          "#footerJeu",
-          {
-            yPercent: 0,
-            duration: 1,
-            ease: "power2.out",
-          },
-          "-=0.5",
-        );
-    });
-
-    mm.add("(min-width:768px)", () => {
-      levelsTimeline
-        .to("#conceptLevels", {
-          autoAlpha: 1,
-          duration: 1,
-        })
-        .to(
-          "#conceptLevels",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelOne",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelOne",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelTT",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelTT",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#levelFour",
-          {
-            autoAlpha: 1,
-            duration: 1,
-          },
-          "<",
-        )
-        .to(
-          "#levelFour",
-          {
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "+=0.5",
-        )
-        .to(
-          "#gallery a",
-          {
-            yPercent: -30,
-            stagger: 0.4,
-            autoAlpha: 1,
-            duration: 3,
-          },
-          ">",
-        )
-        .to(
-          "#footerJeu",
-          {
-            yPercent: 0,
-            duration: 1,
-            ease: "power2.out",
-          },
-          "-=0.5",
-        );
-    });*/
   }
 
   if (document.querySelector("#bloodContact")) {
