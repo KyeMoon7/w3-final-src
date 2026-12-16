@@ -10,47 +10,41 @@ const musique = document.querySelector("#musique");
 const btnLecture = document.querySelector("#btn-lecture");
 
 if (btnLecture && musique) {
-  let isPlaying = false;
+  const isMuted = localStorage.getItem("muted") === "true";
 
-  const setAudioState = (play) => {
-    if (play) {
-      musique.muted = false;
-      musique.volume = 0.4;
-      musique
-        .play()
-        .then(() => {
-          isPlaying = true;
-          btnLecture.innerHTML = '<span class="icon-headphones"></span>';
-        })
-        .catch(() => {
-          isPlaying = false;
-          btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
-        });
-    } else {
-      musique.pause();
-      musique.muted = true;
-      isPlaying = false;
-      btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
-    }
-  };
-
-  setAudioState(localStorage.getItem("musicMuted") === "false");
-
- 
-  btnLecture.addEventListener("click", (e) => {
-    e.preventDefault();
-    const nextState = !isPlaying;
-    localStorage.setItem("musicMuted", nextState ? "false" : "true");
-    setAudioState(nextState)
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      setAudioState(false)
-    } else if (localStorage.getItem("musicMuted") === "false") {
-      setAudioState(true)
-    }
-  });
+  if (isMuted) {
+    musique.pause();
+    btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
+  } else {
+    musique.play();
+    btnLecture.innerHTML = '<span class="icon-headphones"></span>';
+    musique.volume = 0.4;
+  }
 }
+
+btnLecture.addEventListener("click", function lecture() {
+  const isMuted = localStorage.getItem("muted") === "true";
+  if (!isMuted) {
+    musique.pause();
+    btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
+    localStorage.setItem("muted", "true");
+  } else {
+    musique.play();
+    btnLecture.innerHTML = '<span class="icon-headphones"></span>';
+    localStorage.setItem("muted", "false");
+  }
+});
+
+document.addEventListener("visibilitychange", () =>{
+   const isMuted = localStorage.getItem("muted") === "true";
+   if(document.hidden){
+    musique.pause();
+   }else{
+    if(!isMuted){
+      musique.play();
+    }
+   }
+})
 
 const interrupteur = document.querySelector(".theme-controller");
 

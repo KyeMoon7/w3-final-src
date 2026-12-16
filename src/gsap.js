@@ -99,7 +99,8 @@ export function gsapAnimations() {
           duration: 1,
           ease: "power1.inOut",
           onComplete: () => {
-            if (!musique.play()) {
+             const isMuted = localStorage.getItem("muted") === "true";
+            if (!isMuted) {
               musique.play();
             }
           },
