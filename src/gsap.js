@@ -98,7 +98,6 @@ export function gsapAnimations() {
           autoAlpha: 0,
           duration: 1,
           ease: "power1.inOut",
-
         },
         ">",
       )
@@ -395,8 +394,7 @@ export function gsapAnimations() {
           duration: 1,
         },
         "+=1",
-      )
-      ;
+      );
 
     gsap.set(
       ["#conceptLevels", "#levelOne", "#levelTT", "#levelFour", "#gallery a"],
@@ -422,10 +420,14 @@ export function gsapAnimations() {
       .to("#glitch", {
         display: "block",
       })
-      .to("#conceptLevels", {
-        autoAlpha: 1,
-        duration: 1,
-      },"<")
+      .to(
+        "#conceptLevels",
+        {
+          autoAlpha: 1,
+          duration: 1,
+        },
+        "<",
+      )
       .to(
         "#conceptLevels",
         {
@@ -498,7 +500,6 @@ export function gsapAnimations() {
         },
         "-=0.5",
       );
-
   }
 
   if (document.querySelector("#bloodContact")) {
