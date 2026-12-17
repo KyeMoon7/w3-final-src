@@ -22,7 +22,6 @@ export function gsapAnimations() {
     });
 
     const video = document.getElementById("film");
-    const musique = document.querySelector("#musique");
     const intro = gsap.timeline({
       onComplete: () => {
         lockScroll.kill();
@@ -193,6 +192,7 @@ export function gsapAnimations() {
         ease: "power2.out",
       });
   }
+
   // Jeu
 
   if (document.querySelector("#scroll-bullet")) {
@@ -501,6 +501,8 @@ export function gsapAnimations() {
         "-=0.5",
       );
   }
+
+  // contact
 
   if (document.querySelector("#bloodContact")) {
     const txt = SplitText.create("#cta", { type: "chars" });
