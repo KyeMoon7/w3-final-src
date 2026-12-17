@@ -9,42 +9,17 @@ gsapAnimations();
 const musique = document.querySelector("#musique");
 const btnLecture = document.querySelector("#btn-lecture");
 
-if (btnLecture && musique) {
-  const isMuted = localStorage.getItem("muted") === "true";
-
-  if (isMuted) {
-    musique.pause();
-    btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
-  } else {
-    musique.play();
-    btnLecture.innerHTML = '<span class="icon-headphones"></span>';
-    musique.volume = 0.4;
-  }
-}
-
-btnLecture.addEventListener("click", function lecture() {
-  const isMuted = localStorage.getItem("muted") === "true";
-  if (!isMuted) {
-    musique.pause();
-    btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
-    localStorage.setItem("muted", "true");
-  } else {
-    musique.play();
-    btnLecture.innerHTML = '<span class="icon-headphones"></span>';
-    localStorage.setItem("muted", "false");
-  }
-});
-
-document.addEventListener("visibilitychange", () =>{
-   const isMuted = localStorage.getItem("muted") === "true";
-   if(document.hidden){
-    musique.pause();
-   }else{
-    if(!isMuted){
+if (btnLecture) {
+  btnLecture.addEventListener("click", function lecture() {
+    if (musique.paused) {
       musique.play();
+      btnLecture.innerHTML = '<span class="icon-headphones"></span>';
+    } else {
+      btnLecture.innerHTML = '<span class="icon-headphone-off"></span>';
+      musique.pause();
     }
-   }
-})
+  });
+}
 
 const interrupteur = document.querySelector(".theme-controller");
 
